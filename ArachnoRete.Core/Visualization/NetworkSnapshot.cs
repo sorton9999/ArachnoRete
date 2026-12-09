@@ -1,0 +1,72 @@
+﻿using ArachnoRete.Core.Telemetry;
+
+namespace ArachnoRete.Core.Visualization
+{
+    /// <summary>Controls what a snapshot captures and how much memory it may use.</summary>
+    public sealed class NetworkSnapshotOptions
+    {
+        /// <summary>Gets whether the facts and tokens held in each memory node are copied. Default true.</summary>
+        public bool IncludeItems { get; init; } = true;
+
+        /// <summary>Gets the maximum number of items copied per node (0 = none). Default 100.</summary>
+        public int MaxItemsPerNode { get; init; } = 100;
+
+        /// <summary>Gets the maximum number of recent events copied (0 = none). Default 1,000.</summary>
+        public int MaxEvents { get; init; } = 1000;
+
+        /// <summary>Gets the nesting depth used when copying an item's contents. Default 3.</summary>
+        public int DescribeDepth { get; init; } = 3;
+
+        /// <summary>Gets the describer used to copy payloads into plain data. Null uses <see cref="DefaultPayloadDescriber"/>.</summary>
+        public IActivityPayloadDescriber? Describer { get; init; }
+    }
+
+    /// <summary>A copied item (fact or token) held by a node at capture time.</summary>
+    /// <param name="Summary">One-line description.</param>
+    /// <param name="Detail">Detail tree copied at capture time.</param>
+    public sealed record SnapshotItem(string Summary, PayloadDetail Detail);
+
+    /// <summary>The copied contents of one memory node.</summary>
+    /// <param name="NodeId">The graph node id.</param>
+    /// <param name="TotalCount">Number of items actually held by the node.</param>
+    /// <param name="Items">Copied items, at most <see cref="NetworkSnapshotOptions.MaxItemsPerNode"/>.</param>
+    public sealed record SnapshotNodeItems(string NodeId, int TotalCount, IReadOnlyList<SnapshotItem> Items)
+    {
+        /// <summary>Gets whether some items were not copied because of the per-node limit.</summary>
+        public bool IsTruncated => Items.Count < TotalCount;
+    }
+
+    /// <summary>A copied activity event with plain-data fields only.</summary>
+    public sealed record SnapshotEvent(
+        long Sequence,
+        NetworkActivityKind Kind,
+        string? NodeId,
+        Guid CorrelationId,
+        Guid CausedBy,
+        DateTimeOffset Timestamp,
+        bool IsEntry,
+        bool IsExit,
+        bool IsMatchWithdrawn,
+        string Summary);
+
+    /// <summary>
+    /// A frozen, self-contained capture of the network at one moment (a Memento). It holds copies of the data
+    /// only, so it can be explored at leisure without the live engine.
+    /// </summary>
+    /// <param name="CapturedAt">When the capture was taken (UTC).</param>
+    /// <param name="Graph">Structure and statistics at capture time.</param>
+    /// <param name="NodeItems">Copied memory contents keyed by node id.</param>
+    /// <param name="Events">Recent activity, oldest first (empty if activity tracking is off).</param>
+    public sealed record NetworkSnapshot(
+        DateTimeOffset CapturedAt,
+        ReteGraphModel Graph,
+        IReadOnlyDictionary<string, SnapshotNodeItems> NodeItems,
+        IReadOnlyList<SnapshotEvent> Events)
+    {
+        /// <summary>Gets the first event sequence number included, or 0 when there are no events.</summary>
+        public long FirstSequence => Events.Count == 0 ? 0 : Events[0].Sequence;
+
+        /// <summary>Gets the last event sequence number included, or 0 when there are no events.</summary>
+        public long LastSequence => Events.Count == 0 ? 0 : Events[^1].Sequence;
+    }
+}
