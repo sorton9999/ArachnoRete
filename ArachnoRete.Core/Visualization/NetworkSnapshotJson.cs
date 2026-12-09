@@ -1,4 +1,12 @@
-﻿using System.Text.Json;
+﻿//-----------------------------------------------------------------------
+// <copyright file="NetworkSnapshotJson.cs">
+//     Copyright (c) Steven Orton. All rights reserved.
+//     Licensed under the GNU Lesser General Public License v2.1.
+//     See LICENSE file in the ArachnoRete project root for full license
+//     information.
+// </copyright>
+//-----------------------------------------------------------------------
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace ArachnoRete.Core.Visualization
