@@ -1,4 +1,4 @@
-//-----------------------------------------------------------------------
+﻿//-----------------------------------------------------------------------
 // <copyright file="Agenda.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
@@ -14,7 +14,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// The Agenda class manages pending rule activations in a Rete-based rule engine. It maintains a list of activations 

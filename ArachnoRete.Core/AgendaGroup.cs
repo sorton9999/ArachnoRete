@@ -1,4 +1,4 @@
-//-----------------------------------------------------------------------
+﻿//-----------------------------------------------------------------------
 // <copyright file="AgendaGroup.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
@@ -8,7 +8,7 @@
 //-----------------------------------------------------------------------
 using System.Diagnostics;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// Encapsulates pending activations, readiness policies, and runtime diagnostics for one agenda group.

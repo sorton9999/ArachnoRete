@@ -12,7 +12,7 @@ using System.Data;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// A registry for reusing shared beta memory nodes and join node pairs across multiple rules.

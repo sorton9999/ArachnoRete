@@ -13,9 +13,9 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-using ReteCore.Telemetry;
+using ArachnoRete.Core.Telemetry;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// Exposes non-generic bucket inspection metrics for a <see cref="GroupByNode{TRightFact, TKey}"/>, 

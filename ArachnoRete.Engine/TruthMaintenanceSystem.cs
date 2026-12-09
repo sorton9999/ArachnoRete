@@ -6,14 +6,14 @@
 //     information.
 // </copyright>
 //-----------------------------------------------------------------------
-using ReteCore;
+using ArachnoRete.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     /// <summary>
     /// Manages event-driven logical justifications between rule match <see cref="Token"/>s and logically asserted facts

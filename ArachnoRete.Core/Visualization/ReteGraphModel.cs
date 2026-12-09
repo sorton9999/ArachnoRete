@@ -8,7 +8,7 @@
 //-----------------------------------------------------------------------
 using System.Collections.Generic;
 
-namespace ReteCore.Visualization
+namespace ArachnoRete.Core.Visualization
 {
     /// <summary>
     /// Represents a single node in the exported Rete network graph. Nodes are identified by a stable, generated 

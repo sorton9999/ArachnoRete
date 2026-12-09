@@ -15,7 +15,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// Represents a chain of named facts used to track the state and ancestry of rule evaluation in a rule engine.

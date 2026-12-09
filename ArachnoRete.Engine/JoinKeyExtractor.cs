@@ -12,9 +12,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
-    using ReteCore;
+    using ArachnoRete.Core;
     using System;
     using System.Linq;
     using System.Linq.Expressions;

@@ -12,7 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// The RuleMetadata class encapsulates all the necessary information about a rule in a Rete-based rule engine.

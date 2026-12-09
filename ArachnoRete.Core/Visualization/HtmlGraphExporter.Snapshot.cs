@@ -1,8 +1,8 @@
-using System.Text.Encodings.Web;
+﻿using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ReteCore.Visualization
+namespace ArachnoRete.Core.Visualization
 {
     public sealed partial class HtmlGraphExporter
     {

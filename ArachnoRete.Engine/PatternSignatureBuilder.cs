@@ -6,14 +6,14 @@
 //     information.
 // </copyright>
 //-----------------------------------------------------------------------
-using ReteCore;
+using ArachnoRete.Core;
 using System;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     /// <summary>
     /// Builds stable signature strings for rule patterns to enable beta-node sharing.

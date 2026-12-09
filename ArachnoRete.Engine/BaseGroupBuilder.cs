@@ -1,11 +1,11 @@
-﻿using ReteCore;
+﻿using ArachnoRete.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     public interface IBaseGroup<TInitial, TRightFact>
     {

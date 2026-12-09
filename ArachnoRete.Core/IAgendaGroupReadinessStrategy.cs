@@ -1,4 +1,4 @@
-//-----------------------------------------------------------------------
+﻿//-----------------------------------------------------------------------
 // <copyright file="IAgendaGroupReadinessStrategy.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
@@ -6,7 +6,7 @@
 //     information.
 // </copyright>
 //-----------------------------------------------------------------------
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// Determines whether an agenda group is currently allowed to fire activations.

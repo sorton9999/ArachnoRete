@@ -12,9 +12,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using ReteCore.Telemetry;
+using ArachnoRete.Core.Telemetry;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// Represents a node in a Rete network that forwards facts to multiple successor nodes, effectively implementing a

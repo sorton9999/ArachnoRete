@@ -1,4 +1,4 @@
-//-----------------------------------------------------------------------
+ï»¿//-----------------------------------------------------------------------
 // <copyright file="ReteEngine.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
@@ -15,10 +15,10 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using ReteCore;
-using ReteCore.Visualization;
+using ArachnoRete.Core;
+using ArachnoRete.Core.Visualization;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     /// <summary>
     /// The ReteEngine class represents the core of a Rete-based rule engine, responsible for managing the Rete network, working memory, 
@@ -233,7 +233,7 @@ namespace ReteEngine
 
         /// <summary>
         /// A stable identifier for this engine instance, used to tag every published
-        /// <see cref="ReteCore.Telemetry.NetworkActivityEvent"/> (see <see cref="ReteCore.Telemetry.NetworkActivityEvent.EngineId"/>)
+        /// <see cref="ArachnoRete.Core.Telemetry.NetworkActivityEvent"/> (see <see cref="ArachnoRete.Core.Telemetry.NetworkActivityEvent.EngineId"/>)
         /// so a sink shared by multiple concurrent engines (e.g. multiple live sessions behind one process-wide
         /// ambient sink) can tell their events apart. Generated once per engine instance regardless of whether
         /// live activity tracking is enabled.
@@ -241,7 +241,7 @@ namespace ReteEngine
         private readonly Guid _engineId = Guid.NewGuid();
 
         /// <summary>
-        /// Gets the stable identifier for this engine instance. Matches <see cref="ReteCore.Telemetry.NetworkActivityEvent.EngineId"/>
+        /// Gets the stable identifier for this engine instance. Matches <see cref="ArachnoRete.Core.Telemetry.NetworkActivityEvent.EngineId"/>
         /// on every event this engine publishes while live activity tracking is enabled.
         /// </summary>
         public Guid Id => _engineId;
@@ -251,12 +251,12 @@ namespace ReteEngine
         /// tracking is enabled (typically a composite sink). Used to avoid uninstalling a sink
         /// that was replaced by another engine instance.
         /// </summary>
-        private ReteCore.Telemetry.INetworkActivitySink? _installedSink;
+        private ArachnoRete.Core.Telemetry.INetworkActivitySink? _installedSink;
         /// <summary>
         /// In-memory ring buffer of recent activity events retained for snapshot history.
         /// Null when live activity tracking is disabled.
         /// </summary>
-        private ReteCore.Telemetry.RingBufferActivitySink? _history;
+        private ArachnoRete.Core.Telemetry.RingBufferActivitySink? _history;
         /// <summary>
         /// The accessor for the root node of the Rete network. This property allows external code to access the root node, which serves as the entry point 
         /// for all facts asserted into the network.
@@ -378,13 +378,13 @@ namespace ReteEngine
             _snapshotsEnabled = options.EnableSnapshots;
             if (options.EnableLiveActivityTracking)
             {
-                LiveActivitySink = options.LiveActivitySink ?? new ReteCore.Telemetry.QueuedActivitySink();
-                _history = new ReteCore.Telemetry.RingBufferActivitySink(options.SnapshotHistoryCapacity);
-                var composite = new ReteCore.Telemetry.CompositeActivitySink();
+                LiveActivitySink = options.LiveActivitySink ?? new ArachnoRete.Core.Telemetry.QueuedActivitySink();
+                _history = new ArachnoRete.Core.Telemetry.RingBufferActivitySink(options.SnapshotHistoryCapacity);
+                var composite = new ArachnoRete.Core.Telemetry.CompositeActivitySink();
                 composite.Add(LiveActivitySink);
                 composite.Add(_history);
                 _installedSink = composite;
-                ReteCore.Telemetry.NetworkActivity.Sink = composite;
+                ArachnoRete.Core.Telemetry.NetworkActivity.Sink = composite;
             }
             _autoRefreshOnPropertyChanged = options.AutoRefreshOnPropertyChanged;
             _rollbackBoundaryMode = options.RollbackBoundaryMode;
@@ -409,16 +409,16 @@ namespace ReteEngine
 
         /// Gets the live activity sink installed by this engine, or null when live activity tracking is disabled.
         /// </summary>
-        public ReteCore.Telemetry.INetworkActivitySink? LiveActivitySink { get; private set; }
+        public ArachnoRete.Core.Telemetry.INetworkActivitySink? LiveActivitySink { get; private set; }
 
         /// <summary>
         /// Stops live activity reporting if this engine's sink is the active one.
         /// </summary>
         public void DisableLiveActivityTracking()
         {
-            if (_installedSink != null && ReferenceEquals(ReteCore.Telemetry.NetworkActivity.Sink, _installedSink))
+            if (_installedSink != null && ReferenceEquals(ArachnoRete.Core.Telemetry.NetworkActivity.Sink, _installedSink))
             {
-                ReteCore.Telemetry.NetworkActivity.Sink = ReteCore.Telemetry.NullActivitySink.Instance;
+                ArachnoRete.Core.Telemetry.NetworkActivity.Sink = ArachnoRete.Core.Telemetry.NullActivitySink.Instance;
             }
             _installedSink = null;
             LiveActivitySink = null;
@@ -490,15 +490,15 @@ namespace ReteEngine
 
         /// <summary>
         /// Call at the start of every public engine operation (Assert, Retract, Refresh, Update, FireAll, FireGroup,
-        /// and the auto-refresh property-changed handler) — not a one-time setup step, but re-entered on every call.
+        /// and the auto-refresh property-changed handler) ï¿½ not a one-time setup step, but re-entered on every call.
         /// Tags events this operation publishes with this engine's <see cref="Id"/> (restored when the returned scope
         /// is disposed, so re-entrant calls on the same thread nest correctly) and serves any pending cross-thread
         /// snapshot request on this thread.
         /// </summary>
         /// <returns>A scope that must be disposed (typically via <c>using</c>) at the end of the operation.</returns>
-        private ReteCore.Telemetry.NetworkActivity.EngineScope EnterEngineOperation()
+        private ArachnoRete.Core.Telemetry.NetworkActivity.EngineScope EnterEngineOperation()
         {
-            var scope = ReteCore.Telemetry.NetworkActivity.BeginEngine(_engineId);
+            var scope = ArachnoRete.Core.Telemetry.NetworkActivity.BeginEngine(_engineId);
             SnapshotCheckpoint();
             return scope;
         }
@@ -511,7 +511,7 @@ namespace ReteEngine
         private NetworkSnapshot BuildSnapshot(NetworkSnapshotOptions? options)
         {
             var graph = BuildNetworkGraph();
-            var history = _history?.ToList() ?? Array.Empty<ReteCore.Telemetry.NetworkActivityEvent>();
+            var history = _history?.ToList() ?? Array.Empty<ArachnoRete.Core.Telemetry.NetworkActivityEvent>();
             var snapshot = NetworkSnapshotBuilder.Build(_root, graph, history, options);
             LatestSnapshot = snapshot;
             return snapshot;
@@ -874,7 +874,7 @@ namespace ReteEngine
         /// tracking and management of external actions taken during rule execution.
         /// </summary>
         /// <param name="sideEffects">The list of side effects to record.</param>
-        internal void RecordSideEffects(IReadOnlyList<ReteCore.RuleSideEffect> sideEffects)
+        internal void RecordSideEffects(IReadOnlyList<ArachnoRete.Core.RuleSideEffect> sideEffects)
         {
             if (sideEffects.Count == 0)
             {

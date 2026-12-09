@@ -14,7 +14,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// An interface representing a fact in the Rete network. This interface allows for abstraction and 

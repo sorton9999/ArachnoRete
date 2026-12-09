@@ -12,7 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// The Activation class represents a pending rule activation in a Rete-based rule engine. It encapsulates the information needed to 

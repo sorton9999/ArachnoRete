@@ -1,6 +1,6 @@
-using ReteCore.Telemetry;
+﻿using ArachnoRete.Core.Telemetry;
 
-namespace ReteCore.Visualization
+namespace ArachnoRete.Core.Visualization
 {
     /// <summary>Copies the live network state into an immutable <see cref="NetworkSnapshot"/>.</summary>
     /// <remarks>The caller must make sure the network is not changing while this runs.</remarks>

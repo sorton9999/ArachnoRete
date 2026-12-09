@@ -1,4 +1,4 @@
-namespace ReteCore.Telemetry
+﻿namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// What a queueing sink does when a limit is reached. Blocking is deliberately not offered,

@@ -1,4 +1,4 @@
-//-----------------------------------------------------------------------
+﻿//-----------------------------------------------------------------------
 // <copyright file="AgendaGroupRuntimeStatistics.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
@@ -8,7 +8,7 @@
 //-----------------------------------------------------------------------
 using System;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// Provides a snapshot of timing and activity counters for one agenda group.

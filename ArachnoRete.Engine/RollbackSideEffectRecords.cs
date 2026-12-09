@@ -1,4 +1,4 @@
-//     Copyright (c) Steven Orton. All rights reserved.
+﻿//     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
 //     See LICENSE file in the ReteRaven project root for full license
 //     information.
@@ -6,9 +6,9 @@
 //-----------------------------------------------------------------------
 using System;
 using System.Collections.Generic;
-using ReteCore;
+using ArachnoRete.Core;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     /// <summary>
     /// Describes compensation state for an externally observed side effect.

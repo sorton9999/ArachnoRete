@@ -6,7 +6,7 @@
 //     information.
 // </copyright>
 // -----------------------------------------------------------------------
-using ReteCore;
+using ArachnoRete.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,7 +15,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     /*
      * This file contains the FluentConverter class, which provides a fluent interface for defining rules in the Rete engine. 

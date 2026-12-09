@@ -1,6 +1,6 @@
-using ReteCore.Telemetry;
+﻿using ArachnoRete.Core.Telemetry;
 
-namespace ReteCore.Visualization
+namespace ArachnoRete.Core.Visualization
 {
     /// <summary>Controls what a snapshot captures and how much memory it may use.</summary>
     public sealed class NetworkSnapshotOptions

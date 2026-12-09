@@ -12,9 +12,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using ReteCore.Telemetry;
+using ArachnoRete.Core.Telemetry;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// Adapts an Alpha Memory output (single fact) to a Beta Memory input (Token).

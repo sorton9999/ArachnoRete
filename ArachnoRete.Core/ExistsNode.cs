@@ -12,9 +12,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using ReteCore.Telemetry;
+using ArachnoRete.Core.Telemetry;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// The ExistsNode class represents a node in a Rete network that implements the "exists" condition.

@@ -6,7 +6,7 @@
 //     information.
 // </copyright>
 //-----------------------------------------------------------------------
-namespace ReteCore.Visualization
+namespace ArachnoRete.Core.Visualization
 {
     /// <summary>
     /// Defines a contract for rendering a <see cref="ReteGraphModel"/> into a specific textual graph format, such 

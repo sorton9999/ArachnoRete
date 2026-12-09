@@ -1,6 +1,6 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 
-namespace ReteCore.Telemetry
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// A sink that decouples the engine thread from the consumer. <see cref="OnActivity"/> only enqueues

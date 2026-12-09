@@ -1,4 +1,4 @@
-namespace ReteCore.Telemetry
+﻿namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// A sink that keeps only the most recent events in a fixed-size ring, used as the history for snapshots.

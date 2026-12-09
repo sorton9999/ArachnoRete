@@ -9,7 +9,7 @@
 using System.Linq;
 using System.Text;
 
-namespace ReteCore.Visualization
+namespace ArachnoRete.Core.Visualization
 {
     /// <summary>
     /// Renders a <see cref="ReteGraphModel"/> as a Mermaid flowchart (<c>graph TD</c>). Terminal nodes and nodes 

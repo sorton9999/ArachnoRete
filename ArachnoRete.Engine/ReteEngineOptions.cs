@@ -1,11 +1,11 @@
-// <copyright file="ReteEngineOptions.cs">
+﻿// <copyright file="ReteEngineOptions.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
 //     See LICENSE file in the ReteRaven project root for full license
 //     information.
 // </copyright>
 //-----------------------------------------------------------------------
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     /// <summary>
     /// Configures behavior of a ReteEngine instance.
@@ -39,9 +39,9 @@ namespace ReteEngine
 
         /// <summary>
         /// Gets or sets the sink used when <see cref="EnableLiveActivityTracking"/> is true.
-        /// When null, a <see cref="ReteCore.Telemetry.QueuedActivitySink"/> with default limits is created.
+        /// When null, a <see cref="ArachnoRete.Core.Telemetry.QueuedActivitySink"/> with default limits is created.
         /// </summary>
-        public ReteCore.Telemetry.INetworkActivitySink? LiveActivitySink { get; init; }
+        public ArachnoRete.Core.Telemetry.INetworkActivitySink? LiveActivitySink { get; init; }
 
         /// <summary>
         /// Gets or sets how many recent events are retained for snapshots when live activity tracking is on. Default 1,000.

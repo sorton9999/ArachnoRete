@@ -1,4 +1,4 @@
-namespace ReteCore.Telemetry
+﻿namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// The kinds of activity that can be observed while facts and tokens move through the Rete network.

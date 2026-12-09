@@ -12,7 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// An interface representing a node in a Rete network, which is responsible for processing facts and 

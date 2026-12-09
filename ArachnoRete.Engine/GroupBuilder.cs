@@ -6,7 +6,7 @@
 //     information.
 // </copyright>
 //-----------------------------------------------------------------------
-using ReteCore;
+using ArachnoRete.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +14,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     /// <summary>
     /// Configures and compiles an anchored aggregation group that collects and aggregates right-hand facts 

@@ -10,9 +10,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-using ReteCore.Telemetry;
+using ArachnoRete.Core.Telemetry;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// Aggregates all matching right-side facts for each left token and emits a derived token with 

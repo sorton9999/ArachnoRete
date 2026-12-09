@@ -1,6 +1,6 @@
-using System.Reflection;
+﻿using System.Reflection;
 
-namespace ReteCore.Telemetry
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// Default implementation of <see cref="IActivityPayloadDescriber"/> used for logs, tooltips,

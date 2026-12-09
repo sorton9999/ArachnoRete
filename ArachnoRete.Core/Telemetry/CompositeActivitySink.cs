@@ -1,4 +1,4 @@
-namespace ReteCore.Telemetry
+﻿namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// Fans each event out to several sinks (Composite). Add and remove are thread-safe;

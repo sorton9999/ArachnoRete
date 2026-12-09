@@ -1,4 +1,4 @@
-namespace ReteCore.Telemetry
+﻿namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// Static access point (ambient context) used by nodes to report activity.

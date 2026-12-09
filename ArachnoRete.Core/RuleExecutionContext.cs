@@ -1,4 +1,4 @@
-//-----------------------------------------------------------------------
+﻿//-----------------------------------------------------------------------
 // <copyright file="RuleExecutionContext.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
@@ -9,7 +9,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace ReteCore
+namespace ArachnoRete.Core
 {
     /// <summary>
     /// Provides an activation-scoped buffer for staged fact changes.  The changes are not applied to the fact

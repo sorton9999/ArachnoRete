@@ -1,4 +1,4 @@
-//-----------------------------------------------------------------------
+﻿//-----------------------------------------------------------------------
 // <copyright file="JsonGraphExporter.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
@@ -9,7 +9,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace ReteCore.Visualization
+namespace ArachnoRete.Core.Visualization
 {
     /// <summary>
     /// Renders a <see cref="ReteGraphModel"/> as indented JSON: the same nodes, edges and statistics the other

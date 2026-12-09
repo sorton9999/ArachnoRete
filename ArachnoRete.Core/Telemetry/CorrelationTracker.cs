@@ -1,6 +1,6 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 
-namespace ReteCore.Telemetry
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// Associates facts and tokens with a correlation id without modifying their types or equality.

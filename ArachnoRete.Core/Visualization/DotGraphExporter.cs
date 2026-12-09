@@ -8,7 +8,7 @@
 //-----------------------------------------------------------------------
 using System.Text;
 
-namespace ReteCore.Visualization
+namespace ArachnoRete.Core.Visualization
 {
     /// <summary>
     /// Renders a <see cref="ReteGraphModel"/> as a Graphviz DOT digraph. Terminal nodes are rendered in green, 

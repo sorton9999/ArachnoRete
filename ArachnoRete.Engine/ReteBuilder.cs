@@ -6,7 +6,7 @@
 //     information.
 // </copyright>
 //-----------------------------------------------------------------------
-using ReteCore;
+using ArachnoRete.Core;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,7 +16,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     /// <summary>
     /// Provides a fluent interface for constructing and configuring rules in a Rete-based rule engine.
@@ -1031,7 +1031,7 @@ namespace ReteEngine
         /// alpha memory should be joined. Returns <see langword="true"/> to join the pair; otherwise, <see langword="false"/>.
         /// </param>
         /// <returns>The current <see cref="ReteBuilder{TInitial}"/> instance, enabling method chaining.</returns>
-        public ReteBuilder<TInitial> JoinWith<TNext>(ReteCore.AlphaMemory nextAlpha, Func<Token, TNext, bool> condition, string? name = null)
+        public ReteBuilder<TInitial> JoinWith<TNext>(ArachnoRete.Core.AlphaMemory nextAlpha, Func<Token, TNext, bool> condition, string? name = null)
         {
             string tokenName = name ?? $"Join_{typeof(TNext).Name}_{Guid.NewGuid()}";
             bool isAlreadyBound = name != null && !_boundAliases.Add(name);
@@ -1039,8 +1039,8 @@ namespace ReteEngine
                 ? (token, fact) => ReferenceEquals(fact, token.Get<TNext>(name!)) && condition(token, fact) 
                 : condition;
             BetaMemory? beta = _lastNode as BetaMemory;
-            var join = new ReteCore.JoinNode(beta!, nextAlpha, tokenName, (t, f) => effectiveCondition(t, (TNext)f));
-            var nextBeta = new ReteCore.BetaMemory();
+            var join = new ArachnoRete.Core.JoinNode(beta!, nextAlpha, tokenName, (t, f) => effectiveCondition(t, (TNext)f));
+            var nextBeta = new ArachnoRete.Core.BetaMemory();
             join.AddSuccessor(nextBeta);
             _lastNode = nextBeta;
             return this;

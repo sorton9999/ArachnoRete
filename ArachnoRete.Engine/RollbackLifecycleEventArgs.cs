@@ -1,13 +1,13 @@
-// <copyright file="RollbackLifecycleEventArgs.cs">
+﻿// <copyright file="RollbackLifecycleEventArgs.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
 //     See LICENSE file in the ReteRaven project root for full license
 //     information.
 // </copyright>
 //-----------------------------------------------------------------------
-using ReteCore;
+using ArachnoRete.Core;
 
-namespace ReteEngine
+namespace ArachnoRete.Engine
 {
     /// <summary>
     /// Identifies rollback-journal lifecycle stages emitted during publish-resume journaling and
