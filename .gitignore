@@ -9,6 +9,7 @@
 *.user
 *.userosscache
 *.sln.docstates
+DOXY_README.md
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -361,3 +362,4 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/OPEN SOURCE CONTRIBUTION AND PERMISSION AGREEMENT.docx
