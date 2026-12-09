@@ -2,7 +2,7 @@
 // <copyright file="HtmlGraphExporter.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
-//     See LICENSE file in the ReteRaven project root for full license
+//     See LICENSE file in the ArachnoRete project root for full license
 //     information.
 // </copyright>
 //-----------------------------------------------------------------------
@@ -79,7 +79,7 @@ namespace ArachnoRete.Core.Visualization
             html.AppendLine("<html lang=\"en\">");
             html.AppendLine("<head>");
             html.AppendLine("  <meta charset=\"utf-8\" />");
-            html.AppendLine("  <title>ReteRaven Network Visualizer</title>");
+            html.AppendLine("  <title>ArachnoRete Network Visualizer</title>");
             html.AppendLine($"  <script src=\"{VisNetworkCdnUrl}\"></script>");
             html.AppendLine("  <style>");
             html.AppendLine("    html, body { margin: 0; padding: 0; height: 100%; font-family: Segoe UI, Helvetica, Arial, sans-serif; }");
@@ -99,7 +99,7 @@ namespace ArachnoRete.Core.Visualization
             html.AppendLine("</head>");
             html.AppendLine("<body>");
             html.AppendLine("  <div id=\"header\">");
-            html.AppendLine("    <h1>ReteRaven Network Visualizer</h1>");
+            html.AppendLine("    <h1>ArachnoRete Network Visualizer</h1>");
             html.AppendLine($"    <span>{visNodes.Count} nodes &middot; {visEdges.Count} edges &middot; {terminalCount} rule(s) &middot; {sharedCount} shared node(s)</span>");
             html.AppendLine("    <span><span class=\"legend-swatch\" style=\"background:#add8e6\"></span>Live item count shown as [n]</span>");
             html.AppendLine("    <span><span class=\"legend-swatch\" style=\"background:#90ee90\"></span>Terminal (rule)</span>");
