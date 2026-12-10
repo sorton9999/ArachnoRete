@@ -1,0 +1,43 @@
+name: Publish ArachnoRete to NuGet
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore and build
+        run: dotnet build -c Release
+
+      - name: Run unit tests
+        run: dotnet test -c Release --no-build
+
+      - name: Pack NuGet packages
+        run: dotnet pack -c Release --no-build -o ./artifacts
+
+      - name: Authenticate with NuGet Trusted Publishing
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: sorton9999
+
+      - name: Push packages to NuGet.org
+        run: |
+          dotnet nuget push ./artifacts/ArachnoRete.Core.*.nupkg --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --source https://nuget.org --skip-duplicate
+          dotnet nuget push ./artifacts/ArachnoRete.Engine.*.nupkg --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --source https://nuget.org --skip-duplicate
