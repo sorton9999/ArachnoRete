@@ -1,4 +1,13 @@
-﻿namespace ArachnoRete.Core.Telemetry
+﻿//-----------------------------------------------------------------------
+// <copyright file="ComposedDetailsSink.cs">
+//     Copyright (c) Steven Orton. All rights reserved.
+//     Licensed under the GNU Lesser General Public License v2.1.
+//     See LICENSE file in the ArachnoRete project root for full license
+//     information.
+// </copyright>
+//-----------------------------------------------------------------------
+
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// Configuration for <see cref="ComposedDetailsSink"/>.
@@ -64,7 +73,10 @@
             _describeDepth = opts.DescribeDepth;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Implements <see cref="INetworkActivitySink"/>. Describes the payload and forwards the rewritten event to the inner sink.
+        /// </summary>
+        /// <param name="activity"></param>
         public void OnActivity(NetworkActivityEvent activity)
         {
             if (activity.Kind == NetworkActivityKind.Dropped || activity.Payload == null)

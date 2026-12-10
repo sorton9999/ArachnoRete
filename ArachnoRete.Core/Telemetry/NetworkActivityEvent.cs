@@ -1,4 +1,13 @@
-﻿namespace ArachnoRete.Core.Telemetry
+﻿//-----------------------------------------------------------------------
+// <copyright file="NetworkActivityEvent.cs">
+//     Copyright (c) Steven Orton. All rights reserved.
+//     Licensed under the GNU Lesser General Public License v2.1.
+//     See LICENSE file in the ArachnoRete project root for full license
+//     information.
+// </copyright>
+//-----------------------------------------------------------------------
+
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// The kinds of activity that can be observed while facts and tokens move through the Rete network.
@@ -33,9 +42,11 @@
     /// <param name="CorrelationId">Identifier tying together every step caused by one originating fact.</param>
     /// <param name="Payload">The fact or token involved.</param>
     /// <param name="Timestamp">When the step was observed (UTC).</param>
-    /// <param name="CausedBy">Correlation id of the fact whose assert/retract/refresh at the root triggered this step, or empty when it is the same as <paramref name="CorrelationId"/> or unknown.</param>
+    /// <param name="CausedBy">Correlation id of the fact whose assert/retract/refresh at the root triggered this step, or empty when
+    /// it is the same as <paramref name="CorrelationId"/> or unknown.</param>
     /// <param name="Sequence">Process-wide
-    /// <param name="EngineId">Identifier of the <c>ReteEngine</c> instance that produced this event, or empty when published outside an engine operation (e.g. a test spy). Lets a shared sink demultiplex events from multiple concurrent engines.</param>
+    /// <param name="EngineId">Identifier of the <c>ReteEngine</c> instance that produced this event, or empty when published outside
+    /// an engine operation (e.g. a test spy). Lets a shared sink demultiplex events from multiple concurrent engines.</param>
     public sealed record NetworkActivityEvent(
         NetworkActivityKind Kind,
         IReteNode? Node,

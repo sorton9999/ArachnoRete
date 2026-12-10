@@ -1,4 +1,13 @@
-﻿namespace ArachnoRete.Core.Telemetry
+﻿//-----------------------------------------------------------------------
+// <copyright file="NetworkActivity.cs">
+//     Copyright (c) Steven Orton. All rights reserved.
+//     Licensed under the GNU Lesser General Public License v2.1.
+//     See LICENSE file in the ArachnoRete project root for full license
+//     information.
+// </copyright>
+//-----------------------------------------------------------------------
+
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// Static access point (ambient context) used by nodes to report activity.
@@ -7,15 +16,35 @@
     /// </summary>
     public static class NetworkActivity
     {
+        /// <summary>
+        /// The sink that receives all network activity events. Defaults to <see cref="NullActivitySink.Instance"/> (no-op).
+        /// </summary>
         private static volatile INetworkActivitySink _sink = NullActivitySink.Instance;
+        /// <summary>
+        /// A flag indicating whether reporting is enabled. Nodes check this before building any event so the disabled
+        /// cost is a single volatile read.
+        /// </summary>
         private static volatile bool _enabled;
+        /// <summary>
+        /// A sequence number used to order events. Incremented atomically on each event published.
+        /// </summary>
         private static long _sequence;
+        /// <summary>
+        /// A thread-static correlation id used to tag events with the fact that caused them. Nodes set this when a fact is
+        /// propagated from the root, and it is inherited by all events published on the same thread until the scope is disposed.
+        /// </summary>
         [ThreadStatic]
         private static Guid _cause;
+        /// <summary>
+        /// A thread-static engine id used to tag events with the engine instance that published them. Nodes set this when a 
+        /// <c>ReteEngine</c> begins an operation, and it is inherited by all events published on the same thread until the scope is disposed.
+        /// </summary>
         [ThreadStatic]
         private static Guid _engineId;
 
-        /// <summary>Restores the previous cause when disposed.</summary>
+        /// <summary>
+        /// Restores the previous cause when disposed.
+        /// </summary>
         public readonly struct CauseScope : IDisposable
         {
             private readonly Guid _previous;
@@ -27,26 +56,45 @@
                 _active = active;
             }
 
-            /// <summary>Restores the previous cause.</summary>
+            /// <summary>
+            /// Restores the previous cause.
+            /// </summary>
             public void Dispose()
             {
                 if (_active) _cause = _previous;
             }
         }
 
-        /// <summary>Restores the previous ambient engine id when disposed.</summary>
+        /// <summary>
+        /// Restores the previous ambient engine id when disposed.
+        /// </summary>
         public readonly struct EngineScope : IDisposable
         {
+            /// <summary>
+            /// A thread-static engine id used to tag events with the engine instance that published them.
+            /// Nodes set this when a <c>ReteEngine</c> begins an operation, and it is inherited by all
+            /// events published on the same thread until the scope is disposed.
+            /// </summary>
             private readonly Guid _previous;
+            /// <summary>
+            /// A flag indicating whether the scope is active. If false, disposing the scope does nothing.
+            /// </summary>
             private readonly bool _active;
 
+            /// <summary>
+            /// Constructs a new scope that restores the previous ambient engine id when disposed.
+            /// </summary>
+            /// <param name="previous">The previous engine id.</param>
+            /// <param name="active">A flag indicating whether the scope is active.</param>
             internal EngineScope(Guid previous, bool active)
             {
                 _previous = previous;
                 _active = active;
             }
 
-            /// <summary>Restores the previous ambient engine id.</summary>
+            /// <summary>
+            /// Restores the previous ambient engine id.
+            /// </summary>
             public void Dispose()
             {
                 if (_active) _engineId = _previous;

@@ -1,4 +1,13 @@
-﻿namespace ArachnoRete.Core.Telemetry
+﻿//-----------------------------------------------------------------------
+// <copyright file="QueuedActivitySinkOptions.cs">
+//     Copyright (c) Steven Orton. All rights reserved.
+//     Licensed under the GNU Lesser General Public License v2.1.
+//     See LICENSE file in the ArachnoRete project root for full license
+//     information.
+// </copyright>
+//-----------------------------------------------------------------------
+
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// What a queueing sink does when a limit is reached. Blocking is deliberately not offered,

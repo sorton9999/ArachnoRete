@@ -44,7 +44,25 @@ namespace ArachnoRete.Core.Visualization
         public bool IsTruncated => Items.Count < TotalCount;
     }
 
-    /// <summary>A copied activity event with plain-data fields only.</summary>
+    /// <summary>
+    /// A copied activity event with plain-data fields only. The <see cref="Summary"/> is a one-line description of the event,
+    /// and the <see cref="Kind"/> is the type of activity (e.g. <see cref="NetworkActivityKind.FactAdded"/>). The <see cref="NodeId"/>
+    /// is the graph node id where the event occurred, or null for events that are not node-specific. The <see cref="CorrelationId"/>
+    /// is a unique identifier for the event, and <see cref="CausedBy"/> is the correlation id of the event that caused this event
+    /// (or Guid.Empty if none). The <see cref="Timestamp"/> is when the event occurred. The <see cref="IsEntry"/> and <see cref="IsExit"/>
+    /// flags indicate whether the event is an entry or exit point in the network, and <see cref="IsMatchWithdrawn"/> indicates whether the
+    /// event represents a match being withdrawn.
+    /// </summary>
+    /// <param name="Sequence">The sequence number of the event.</param>
+    /// <param name="Kind">The type of activity.</param>
+    /// <param name="NodeId">The graph node id where the event occurred, or null for events that are not node-specific.</param>
+    /// <param name="CorrelationId">A unique identifier for the event.</param>
+    /// <param name="CausedBy">The correlation id of the event that caused this event (or Guid.Empty if none).</param>
+    /// <param name="Timestamp">When the event occurred.</param>
+    /// <param name="IsEntry">Indicates whether the event is an entry point in the network.</param>
+    /// <param name="IsExit">Indicates whether the event is an exit point in the network.</param>
+    /// <param name="IsMatchWithdrawn">Indicates whether the event represents a match being withdrawn.</param>
+    /// <param name="Summary">A one-line description of the event.</param>
     public sealed record SnapshotEvent(
         long Sequence,
         NetworkActivityKind Kind,

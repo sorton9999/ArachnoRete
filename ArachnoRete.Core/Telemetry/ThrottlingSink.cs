@@ -1,4 +1,13 @@
-﻿namespace ArachnoRete.Core.Telemetry
+﻿//-----------------------------------------------------------------------
+// <copyright file="ThrottlingSinkOptions.cs">
+//     Copyright (c) Steven Orton. All rights reserved.
+//     Licensed under the GNU Lesser General Public License v2.1.
+//     See LICENSE file in the ArachnoRete project root for full license
+//     information.
+// </copyright>
+//-----------------------------------------------------------------------
+
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// Configuration for <see cref="ThrottlingSink"/>.
@@ -63,10 +72,15 @@
             }
         }
 
-        /// <summary>Gets the total number of events dropped by the rate limit since this sink was created.</summary>
+        /// <summary>
+        /// Gets the total number of events dropped by the rate limit since this sink was created.
+        /// </summary>
         public long DroppedCount => Volatile.Read(ref _dropped);
 
-        /// <inheritdoc />
+        /// <summary>
+        /// The number of events forwarded to the inner sink in the current one-second window. This is thread-safe and can be called from any thread.
+        /// </summary>
+        /// <param name="activity">The activity event to process.</param>
         public void OnActivity(NetworkActivityEvent activity)
         {
             if (activity.Kind == NetworkActivityKind.Dropped)
@@ -113,6 +127,10 @@
             }
         }
 
+        /// <summary>
+        /// Flushes any accumulated gap information to the inner sink as a <see cref="NetworkActivityKind.Dropped"/> marker. This is called when a new
+        /// event is allowed through, or when a dropped marker is received from upstream.
+        /// </summary>
         private void FlushGapIfAny()
         {
             DroppedEventsInfo? info = null;
