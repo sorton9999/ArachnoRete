@@ -1,9 +1,9 @@
 ```text
-   \  |  /       _                   _                 ____      _       
-  -- (o) --     / \   _ __ __ _  ___| |__  _ __   ___ |  _ \ ___| |_ ___ 
-   /  |  \     / _ \ | '__/ _` |/ __| '_ \| '_ \ / _ \| |_) / _ \ __/ _ \
-  / / | \ \   / ___ \| | | (_| | (__| | | | | | | (_) |  _ <  __/ ||  __/
-             /_/   \_\_|  \__,_|\___|_| |_|_| |_|\___/|_| \_\___|\__\___|
+    \   |   /        _                   _                 ____      _       
+  '. \  |  / .'     / \   _ __ __ _  ___| |__  _ __   ___ |  _ \ ___| |_ ___ 
+--- (  (o)  ) ---  / _ \ | '__/ _` |/ __| '_ \| '_ \ / _ \| |_) / _ \ __/ _ \
+  .' /  |  \ '.   / ___ \| | | (_| | (__| | | | | | | (_) |  _ <  __/ ||  __/
+    /   |   \    /_/   \_\_|  \__,_|\___|_| |_|_| |_|\___/|_| \_\___|\__\___|
 ```
 
 # ArachnoRete
@@ -129,9 +129,9 @@ string dot = engine.ExportNetworkToDot();
 NetworkSnapshot snapshot = await engine.RequestSnapshotAsync();
 ```
 
-### ArachnoRete.LiveViz (Commercial Companion)
+### ArachnoRete.LiveViz (Companion App)
 
-For real-time browser-based debugging—featuring live token pulses, causal path trails, `JoinMiss` branch highlighting, multi-engine switching, and interactive working-memory snapshots—check out **ArachnoRete.LiveViz**.
+**Coming Soon:**  For real-time browser-based debugging—featuring live token pulses, causal path trails, `JoinMiss` branch highlighting, multi-engine switching, and interactive working-memory snapshots—check out **ArachnoRete.LiveViz**.
 
 ---
 
