@@ -12,8 +12,15 @@ using System.Text.Json.Serialization;
 
 namespace ArachnoRete.Core.Visualization
 {
+    /// <summary>
+    /// This class is a partial implementation of <see cref="HtmlGraphExporter"/> that provides functionality for exporting 
+    /// snapshots of the network graph.
+    /// </summary>
     public sealed partial class HtmlGraphExporter
     {
+        /// <summary>
+        /// Options for JSON serialization of snapshots, including camelCase property naming, relaxed escaping, and enum conversion to strings.
+        /// </summary>
         private static readonly JsonSerializerOptions SnapshotSerializerOptions = new()
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -34,8 +41,17 @@ namespace ArachnoRete.Core.Visualization
             return Render(snapshot.Graph, snapshot);
         }
 
+        /// <summary>
+        /// Gets the CSS for the snapshot side panel and its contents. This is a separate method so it can be used in the unit tests.
+        /// </summary>
+        /// <returns>The CSS code as a string.</returns>
         private static string SnapshotCss() => SnapshotStyle;
 
+        /// <summary>
+        /// Gets the JavaScript for the snapshot side panel and its contents. This is a separate method so it can be used in the unit tests.
+        /// </summary>
+        /// <param name="snapshot">The snapshot to render.</param>
+        /// <returns>The JavaScript code as a string.</returns>
         private static string SnapshotScript(NetworkSnapshot snapshot)
         {
             var data = new { capturedAt = snapshot.CapturedAt, events = snapshot.Events, items = snapshot.NodeItems };
@@ -44,6 +60,9 @@ namespace ArachnoRete.Core.Visualization
             return SnapshotScriptTemplate.Replace("__DATA__", json);
         }
 
+        /// <summary>
+        /// The CSS for the snapshot side panel and its contents. This is a separate constant so it can be used in the unit tests.
+        /// </summary>
         private const string SnapshotStyle = """
     #network { width: calc(100% - 380px); }
     #side { position: fixed; right: 0; top: 46px; bottom: 0; width: 380px; overflow: auto; background: #ffffff; border-left: 1px solid #cccccc; font-size: 12px; }
@@ -62,6 +81,9 @@ namespace ArachnoRete.Core.Visualization
     #side .muted { color: #777777; }
 """;
 
+        /// <summary>
+        /// The JavaScript for the snapshot side panel and its contents. This is a separate constant so it can be used in the unit tests.
+        /// </summary>
         private const string SnapshotScriptTemplate = """
     (function () {
       const snap = __DATA__;

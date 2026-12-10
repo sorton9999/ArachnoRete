@@ -24,7 +24,9 @@ namespace ArachnoRete.Core.Visualization
             PreferredObjectCreationHandling = JsonObjectCreationHandling.Populate
         };
 
-        /// <summary>Serializes a snapshot to indented JSON.</summary>
+        /// <summary>
+        /// Serializes a snapshot to indented JSON.
+        /// </summary>
         /// <param name="snapshot">The snapshot.</param>
         public static string Serialize(NetworkSnapshot snapshot)
         {
@@ -32,7 +34,9 @@ namespace ArachnoRete.Core.Visualization
             return JsonSerializer.Serialize(snapshot, Options);
         }
 
-        /// <summary>Reads a snapshot from JSON produced by <see cref="Serialize"/>.</summary>
+        /// <summary>
+        /// Reads a snapshot from JSON produced by <see cref="Serialize"/>.
+        ///</summary>
         /// <param name="json">The JSON text.</param>
         public static NetworkSnapshot Deserialize(string json)
         {
@@ -40,16 +44,22 @@ namespace ArachnoRete.Core.Visualization
                 ?? throw new JsonException("The JSON did not contain a snapshot.");
         }
 
-        /// <summary>Reads a snapshot from a file.</summary>
+        /// <summary>
+        /// Reads a snapshot from a file.
+        /// </summary>
         /// <param name="path">The file path.</param>
         public static NetworkSnapshot Load(string path) => Deserialize(File.ReadAllText(path));
 
-        /// <summary>Writes a snapshot to a file.</summary>
+        /// <summary>
+        /// Writes a snapshot to a file.
+        /// </summary>
         /// <param name="snapshot">The snapshot.</param>
         /// <param name="path">The file path.</param>
         public static void Save(NetworkSnapshot snapshot, string path) => File.WriteAllText(path, Serialize(snapshot));
 
-        /// <summary>Renders the snapshot's graph with the given exporter (for example <see cref="HtmlGraphExporter"/>).</summary>
+        /// <summary>
+        /// Renders the snapshot's graph with the given exporter (for example <see cref="HtmlGraphExporter"/>).
+        /// </summary>
         /// <param name="snapshot">The snapshot.</param>
         /// <param name="exporter">The exporter.</param>
         public static string Export(NetworkSnapshot snapshot, IReteGraphExporter exporter)

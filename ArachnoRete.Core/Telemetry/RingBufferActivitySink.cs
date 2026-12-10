@@ -1,4 +1,13 @@
-﻿namespace ArachnoRete.Core.Telemetry
+﻿//-----------------------------------------------------------------------
+// <copyright file="RingBufferActivitySink.cs">
+//     Copyright (c) Steven Orton. All rights reserved.
+//     Licensed under the GNU Lesser General Public License v2.1.
+//     See LICENSE file in the ArachnoRete project root for full license
+//     information.
+// </copyright>
+//-----------------------------------------------------------------------
+
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// A sink that keeps only the most recent events in a fixed-size ring, used as the history for snapshots.

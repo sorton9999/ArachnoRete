@@ -1,4 +1,13 @@
-﻿namespace ArachnoRete.Core.Telemetry
+﻿//-----------------------------------------------------------------------
+// <copyright file="BatchingSink.cs">
+//     Copyright (c) Steven Orton. All rights reserved.
+//     Licensed under the GNU Lesser General Public License v2.1.
+//     See LICENSE file in the ArachnoRete project root for full license
+//     information.
+// </copyright>
+//-----------------------------------------------------------------------
+
+namespace ArachnoRete.Core.Telemetry
 {
     /// <summary>
     /// Configuration for <see cref="BatchingSink"/>.
@@ -63,7 +72,9 @@
             _timer = new Timer(_ => Flush(), null, _options.FlushInterval, _options.FlushInterval);
         }
 
-        /// <summary>Gets the number of events currently buffered, awaiting flush.</summary>
+        /// <summary>
+        /// Gets the number of events currently buffered and waiting to be flushed. This is thread-safe and can be called from any thread.
+        /// </summary>
         public int PendingCount
         {
             get
@@ -75,7 +86,11 @@
             }
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// The activity handler that receives events from the network. This implementation accumulates them in a buffer and 
+        /// delivers batches to the callback when the batch size or flush interval is reached.
+        /// </summary>
+        /// <param name="activity">The network activity event to handle.</param>
         public void OnActivity(NetworkActivityEvent activity)
         {
             List<NetworkActivityEvent>? toFlush = null;
@@ -99,7 +114,10 @@
             }
         }
 
-        /// <summary>Flushes any buffered events immediately, even if below the batch size threshold.</summary>
+        /// <summary>
+        /// Flushes any buffered events to the callback immediately, even if the batch is under-sized. This is called automatically
+        /// by the flush timer, but can also be called manually if desired.
+        /// </summary>
         public void Flush()
         {
             List<NetworkActivityEvent>? toFlush = null;
@@ -118,7 +136,10 @@
             }
         }
 
-        /// <summary>Stops the flush timer and delivers any remaining buffered events.</summary>
+        /// <summary>
+        /// Implements <see cref="IDisposable"/>. Flushes any remaining events and stops the flush timer. After this is called,
+        /// no further events will be accepted.
+        /// </summary>
         public void Dispose()
         {
             lock (_gate)

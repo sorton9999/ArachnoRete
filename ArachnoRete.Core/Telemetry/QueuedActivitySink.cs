@@ -1,4 +1,13 @@
-﻿using System.Runtime.CompilerServices;
+﻿//-----------------------------------------------------------------------
+// <copyright file="NullActivitySink.cs">
+//     Copyright (c) Steven Orton. All rights reserved.
+//     Licensed under the GNU Lesser General Public License v2.1.
+//     See LICENSE file in the ArachnoRete project root for full license
+//     information.
+// </copyright>
+//-----------------------------------------------------------------------
+
+using System.Runtime.CompilerServices;
 
 namespace ArachnoRete.Core.Telemetry
 {
@@ -21,6 +30,10 @@ namespace ArachnoRete.Core.Telemetry
     /// </remarks>
     public sealed class QueuedActivitySink : INetworkActivitySink, IDisposable
     {
+        /// <summary>
+        /// The queue holds either a real event or a gap marker. A gap marker is created when events are dropped 
+        /// due to queue limits being reached.
+        /// </summary>
         private readonly struct Entry
         {
             public Entry(NetworkActivityEvent evt, int bytes)
@@ -37,17 +50,46 @@ namespace ArachnoRete.Core.Telemetry
                 Gap = gap;
             }
 
+            /// <summary>
+            /// Returns the event, or null if this entry is a gap marker.
+            /// </summary>
             public NetworkActivityEvent? Event { get; }
+            /// <summary>
+            /// Returns the estimated size of the event in bytes, or 0 if this entry is a gap marker.
+            /// </summary>
             public int Bytes { get; }
+            /// <summary>
+            /// Returns the gap marker, or null if this entry is a real event.
+            /// </summary>
             public DroppedEventsInfo? Gap { get; }
         }
 
+        /// <summary>
+        /// The accumulator for dropped events. It tracks the count and the first/last timestamps of a contiguous run of dropped events.
+        /// </summary>
         private sealed class GapAccumulator
         {
+            /// <summary>
+            /// The number of dropped events in this contiguous run.
+            /// </summary>
             public long Count;
+            /// <summary>
+            /// The timestamp of the first dropped event in this contiguous run. Initialized to <see cref="DateTimeOffset.MaxValue"/> so
+            /// that the first added event will set it correctly.
+            /// </summary>
             public DateTimeOffset First = DateTimeOffset.MaxValue;
+            /// <summary>
+            /// The timestamp of the last dropped event in this contiguous run. Initialized to <see cref="DateTimeOffset.MinValue"/> so
+            /// that the first added event will set it correctly.
+            /// </summary>
             public DateTimeOffset Last = DateTimeOffset.MinValue;
 
+            /// <summary>
+            /// Adds a dropped event to the accumulator, updating the count and first/last timestamps as needed.
+            /// </summary>
+            /// <param name="count">The number of dropped events.</param>
+            /// <param name="first">The timestamp of the first dropped event.</param>
+            /// <param name="last">The timestamp of the last dropped event.</param>
             public void Add(long count, DateTimeOffset first, DateTimeOffset last)
             {
                 Count += count;
@@ -55,28 +97,69 @@ namespace ArachnoRete.Core.Telemetry
                 if (last > Last) Last = last;
             }
 
+            /// <summary>
+            /// The <see cref="DroppedEventsInfo"/> that represents this contiguous run of dropped events, using the given overflow policy.
+            /// </summary>
+            /// <param name="policy">The overflow policy to use.</param>
+            /// <returns>A <see cref="DroppedEventsInfo"/> representing this contiguous run of dropped events.</returns>
             public DroppedEventsInfo ToInfo(QueueOverflowPolicy policy) => new(Count, First, Last, policy);
         }
 
+        /// <summary>
+        /// The options that control the behavior of this sink, including limits and overflow policy.
+        /// </summary>
         private readonly QueuedActivitySinkOptions _options;
+        /// <summary>
+        /// A lock that protects the queue and related state. All accesses to the queue, count, bytes, and dropped count must be done under this lock.
+        /// </summary>
         private readonly object _gate = new();
+        /// <summary>
+        /// The queue of events and gap markers. It is protected by <see cref="_gate"/>. The queue is FIFO: events are dequeued in the order they were enqueued.
+        /// </summary>
         private readonly Queue<Entry> _queue = new();
+        /// <summary>
+        /// A semaphore that signals when new events are available in the queue. It is used by the consumer to wait for events to arrive.
+        /// </summary>
         private readonly SemaphoreSlim _signal = new(0, 1);
-
+        /// <summary>
+        /// The accumulator for dropped events at the head of the queue. It is used to coalesce multiple dropped events into a single gap marker when
+        /// reading from the queue.
+        /// </summary>
         private GapAccumulator? _headGap;
+        /// <summary>
+        /// The accumulator for dropped events at the tail of the queue. It is used to coalesce multiple dropped events into a single gap marker when 
+        /// reading from the queue.
+        /// </summary>
         private GapAccumulator? _tailGap;
+        /// <summary>
+        /// The number of events currently in the queue. It is protected by <see cref="_gate"/>. It does not include gap markers.
+        /// </summary>
         private int _count;
+        /// <summary>
+        /// The estimated size, in bytes, of the events currently in the queue. It is protected by <see cref="_gate"/>. It does not include gap markers.
+        /// </summary>
         private long _bytes;
+        /// <summary>
+        /// The total number of events dropped since the sink was created. It is updated atomically and can be read without locking.
+        /// </summary>
         private long _dropped;
+        /// <summary>
+        /// A flag that indicates whether the sink has been marked complete. Once complete, no new events are accepted and the consumer can finish
+        /// reading the queue. It is protected by <see cref="_gate"/>.
+        /// </summary>
         private bool _completed;
 
-        /// <summary>Creates a sink with the default limits (10,000 events, 2 MB estimated, drop-oldest).</summary>
+        /// <summary>
+        /// Creates a sink with the default limits (10,000 events, 2 MB estimated, drop-oldest).
+        /// </summary>
         public QueuedActivitySink()
             : this(new QueuedActivitySinkOptions())
         {
         }
 
-        /// <summary>Creates a sink with the given options.</summary>
+        /// <summary>
+        /// Creates a sink with the given options.
+        /// </summary>
         /// <param name="options">Limits and behavior.</param>
         public QueuedActivitySink(QueuedActivitySinkOptions options)
         {
@@ -106,13 +189,19 @@ namespace ArachnoRete.Core.Telemetry
             }
         }
 
-        /// <summary>Gets the number of events currently queued (drop markers are not counted).</summary>
+        /// <summary>
+        /// Gets the number of events currently queued (drop markers are not counted).
+        /// </summary>
         public int QueuedCount { get { lock (_gate) { return _count; } } }
 
-        /// <summary>Gets the estimated size, in bytes, of the queued events.</summary>
+        /// <summary>
+        /// Gets the estimated size, in bytes, of the queued events.
+        /// </summary>
         public long EstimatedBytes { get { lock (_gate) { return _bytes; } } }
 
-        /// <summary>Gets the total number of events dropped since the sink was created.</summary>
+        /// <summary>
+        /// Gets the total number of events dropped since the sink was created.
+        /// </summary>
         public long DroppedCount => Volatile.Read(ref _dropped);
 
         /// <summary>
@@ -222,15 +311,28 @@ namespace ArachnoRete.Core.Telemetry
             Signal();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Disposes the sink, which is equivalent to calling <see cref="Complete"/>. After this is called, no further events will be accepted.
+        /// </summary>
         public void Dispose() => Complete();
 
+        /// <summary>
+        /// Indicates whether adding the next event would exceed the configured limits. Does not modify the queue.
+        /// </summary>
+        /// <param name="maxCount">The maximum number of events allowed in the queue.</param>
+        /// <param name="maxBytes">The maximum total size, in bytes, of events allowed in the queue.</param>
+        /// <param name="incomingSize">The size, in bytes, of the incoming event.</param>
+        /// <returns>True if adding the next event would exceed the limits; otherwise, false.</returns>
         private bool IsOver(int maxCount, long maxBytes, int incomingSize)
         {
             return (maxCount > 0 && _count + 1 > maxCount)
                 || (maxBytes > 0 && _bytes + incomingSize > maxBytes);
         }
 
+        /// <summary>
+        /// Drop the incoming event and update the tail gap accumulator. This is called when the queue is full and the overflow policy is DropNewest.
+        /// </summary>
+        /// <param name="activity">The activity event being dropped.</param>
         private void DropIncoming(NetworkActivityEvent activity)
         {
             _dropped++;
@@ -238,6 +340,9 @@ namespace ArachnoRete.Core.Telemetry
             _tailGap.Add(1, activity.Timestamp, activity.Timestamp);
         }
 
+        /// <summary>
+        /// Drop the oldest event in the queue and update the head gap accumulator. This is called when the queue is full and the overflow policy is DropOldest.
+        /// </summary>
         private void DropOldest()
         {
             while (_queue.Count > 0)
@@ -259,6 +364,12 @@ namespace ArachnoRete.Core.Telemetry
             }
         }
 
+        /// <summary>
+        /// A safe core read that returns either an event or a gap marker, and indicates whether the queue is finished. It does not block.
+        /// </summary>
+        /// <param name="activity">The activity event or gap marker read from the queue.</param>
+        /// <param name="finished">Indicates whether the queue is finished.</param>
+        /// <returns>True if an activity or gap marker was read; otherwise, false.</returns>
         private bool TryReadCore(out NetworkActivityEvent? activity, out bool finished)
         {
             lock (_gate)
@@ -301,11 +412,25 @@ namespace ArachnoRete.Core.Telemetry
             }
         }
 
+        /// <summary>
+        /// Marks the sink complete. Events already queued can still be read; new events are ignored.
+        /// </summary>
+        /// <param name="gap">The gap accumulator to create a marker for.</param>
+        /// <returns>A network activity event representing the gap marker.</returns>
         private NetworkActivityEvent MarkerFor(GapAccumulator gap) => MarkerFor(gap.ToInfo(_options.OverflowPolicy));
 
+        /// <summary>
+        /// Marks the sink complete. Events already queued can still be read; new events are ignored.
+        /// </summary>
+        /// <param name="info">The dropped events information to create a marker for.</param>
+        /// <returns>A network activity event representing the dropped events marker.</returns>
         private static NetworkActivityEvent MarkerFor(DroppedEventsInfo info) =>
             new(NetworkActivityKind.Dropped, null, Guid.Empty, info, info.LastDroppedAt);
 
+        /// <summary>
+        /// Notifies the consumer if the given activity is a dropped events marker. This is called after reading an event from the queue.
+        /// </summary>
+        /// <param name="activity">The activity event to check for a dropped events marker.</param>
         private void NotifyIfDropped(NetworkActivityEvent activity)
         {
             if (activity.Kind == NetworkActivityKind.Dropped && activity.Payload is DroppedEventsInfo info)
@@ -314,6 +439,9 @@ namespace ArachnoRete.Core.Telemetry
             }
         }
 
+        /// <summary>
+        /// Tells the consumer that a new event is available in the queue. This is called after enqueuing an event.
+        /// </summary>
         private void Signal()
         {
             if (_signal.CurrentCount == 0)
