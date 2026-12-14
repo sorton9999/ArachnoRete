@@ -131,7 +131,7 @@ NetworkSnapshot snapshot = await engine.RequestSnapshotAsync();
 
 ## Documentation
 
-See full doxygen documentation in the `docs` folder of the ArachnoRete repo.
+See full doxygen documentation of ArachnoRete at `https://sorton9999.github.io/ArachnoRete/`.
 
 ### ArachnoRete.LiveViz (Companion App)
 
