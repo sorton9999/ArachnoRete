@@ -5,8 +5,8 @@
     <Company>ArachnoRete</Company>
     <Copyright>Copyright (c) 2026 Steven Orton</Copyright>
     <PackageLicenseExpression>LGPL-2.1-only</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com</PackageProjectUrl>
-    <RepositoryUrl>https://github.com</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/sorton9999/ArachnoRete</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/sorton9999/ArachnoRete.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>rete;rules-engine;rule-engine;truth-maintenance;tms;forward-chaining;inference</PackageTags>
