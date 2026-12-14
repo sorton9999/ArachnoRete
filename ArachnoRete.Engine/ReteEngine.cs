@@ -1599,7 +1599,7 @@ namespace ArachnoRete.Engine
         /// </summary>
         /// <param name="ruleName">The name of the rule to begin defining.</param>
         /// <returns>The fluent interface for defining the start of a rule.</returns>
-        public IRuleSetup Begin(string ruleName) => new FluentConverter<Fact>(this, ruleName);
+        public IRuleSetup Begin(string ruleName, int priority = 0) => new FluentConverter<Fact>(this, ruleName, priority);
 
         /// <summary>
         /// Returns an AlphaMemory for the specified type and optional name. This method retrieves an existing AlphaMemory from the alpha registry if it 
