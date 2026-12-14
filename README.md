@@ -129,6 +129,10 @@ string dot = engine.ExportNetworkToDot();
 NetworkSnapshot snapshot = await engine.RequestSnapshotAsync();
 ```
 
+## Documentation
+
+See full doxygen documentation in the `docs` folder of the ArachnoRete repo.
+
 ### ArachnoRete.LiveViz (Companion App)
 
 **Coming Soon:**  For real-time browser-based debugging—featuring live token pulses, causal path trails, `JoinMiss` branch highlighting, multi-engine switching, and interactive working-memory snapshots—check out **ArachnoRete.LiveViz**.

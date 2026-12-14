@@ -99,10 +99,12 @@ namespace ArachnoRete.Engine
         /// </summary>
         /// <param name="engine">The ReteEngine instance that will be used to build and manage the rule. Cannot be null.</param>
         /// <param name="name">The name to assign to the rule being built. Cannot be null or empty.</param>
-        public ReteBuilder(ReteEngine engine, string name)
+        /// <param name="priority">The priority of the rule. Defaults to 0.</param>
+        public ReteBuilder(ReteEngine engine, string name, int priority = 0)
         {
             _engine = engine;
             _ruleName = name;
+            _priority = priority;
         }
 
         /// <summary>
@@ -111,7 +113,7 @@ namespace ArachnoRete.Engine
         public string RuleName { get { return _ruleName; } }
 
         /// <summary>
-        /// Gets the rule engine.
+        /// Gets the ReteEngine instance associated with this builder.
         /// </summary>
         public ReteEngine Engine { get { return _engine; } }
 

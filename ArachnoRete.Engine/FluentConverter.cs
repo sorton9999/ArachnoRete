@@ -171,10 +171,10 @@ namespace ArachnoRete.Engine
         /// </summary>
         /// <param name="engine">The ReteEngine instance used to create the ReteBuilder.</param>
         /// <param name="ruleName">The name of the rule being defined.</param>
-        public FluentConverter(ReteEngine engine, string ruleName)
+        public FluentConverter(ReteEngine engine, string ruleName, int priority = 0)
         {
             _engine = engine;
-            _builder = new ReteBuilder<TInitial>(engine, ruleName);
+            _builder = new ReteBuilder<TInitial>(engine, ruleName, priority);
             // This is instantiated in the Group or GroupBy call when creating a rule
             _groupShim = null;
         }

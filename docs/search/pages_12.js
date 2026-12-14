@@ -1,0 +1,4 @@
+var searchData=
+[
+  ['with_20truth_20maintenance_20insertlogical_0',['3. Build Rules with Truth Maintenance (&lt;span class=&quot;tt&quot;&gt;InsertLogical&lt;/span&gt;)',['../md__r_e_a_d_m_e.html#autotoc_md9',1,'']]]
+];
