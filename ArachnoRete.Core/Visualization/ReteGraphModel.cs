@@ -66,7 +66,7 @@ namespace ArachnoRete.Core.Visualization
         /// Gets the predicate labels recorded on the underlying node (e.g. the <c>debugLabel</c> passed to the rule
         /// builder), or an empty list if there are none. A shared node lists the labels of every rule using it.
         /// </summary>
-        public IReadOnlyList<string> DebugLabels { get; init; } = System.Array.Empty<string>();
+        public IReadOnlyList<string> PredicateLabels { get; init; } = System.Array.Empty<string>();
     }
 
     /// <summary>

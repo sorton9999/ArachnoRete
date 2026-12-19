@@ -3,9 +3,9 @@ using System.Collections.Generic;
 namespace ArachnoRete.Core
 {
     /// <summary>
-    /// Thread-safe, de-duplicating label list used by nodes that implement <see cref="IDebugLabeled"/>.
+    /// Thread-safe, de-duplicating label list used by nodes that implement <see cref="IPredicateLabeled"/>.
     /// </summary>
-    internal sealed class DebugLabelStore
+    internal sealed class PredicateLabelStore
     {
         private readonly List<string> _labels = new();
         private readonly object _gate = new();

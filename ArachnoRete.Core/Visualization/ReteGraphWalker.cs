@@ -121,7 +121,7 @@ namespace ArachnoRete.Core.Visualization
                     cacheHits,
                     cacheMisses)
                 {
-                    DebugLabels = node is IDebugLabeled labeled ? labeled.DebugLabels : System.Array.Empty<string>()
+                    PredicateLabels = node is IPredicateLabeled labeled ? labeled.PredicateLabels : System.Array.Empty<string>()
                 });
             }
 

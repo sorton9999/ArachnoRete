@@ -1,5 +1,5 @@
 //-----------------------------------------------------------------------
-// <copyright file="DebugLabelTests.cs">
+// <copyright file="PredicateLabelTests.cs">
 //     Copyright (c) Steven Orton. All rights reserved.
 //     Licensed under the GNU Lesser General Public License v2.1.
 //     See LICENSE file in the ArachnoRete project root for full license
@@ -18,14 +18,14 @@ using Xunit;
 namespace ArachnoRete.Tests
 {
     /// <summary>
-    /// Tests for predicate debug labels: storage on nodes, propagation to the graph model, and rendering
+    /// Tests for predicate labels: storage on nodes, propagation to the graph model, and rendering
     /// by the HTML, Mermaid, DOT and JSON exporters.
     /// </summary>
-    public class DebugLabelTests : IDisposable
+    public class PredicateLabelTests : IDisposable
     {
         private readonly ReteEngine _engine;
 
-        public DebugLabelTests()
+        public PredicateLabelTests()
         {
             _engine = new ReteEngine(enableBetaNodeSharing: true, enableBetaNodeStatisticsTracking: true);
         }
@@ -40,7 +40,7 @@ namespace ArachnoRete.Tests
             var model = new ReteGraphModel();
             model.Nodes.Add(new ReteGraphNode("n0", "JoinNode", "JoinNode", Array.Empty<string>())
             {
-                DebugLabels = labels
+                PredicateLabels = labels
             });
             return model;
         }
@@ -48,51 +48,51 @@ namespace ArachnoRete.Tests
         // ---- Node storage ----
 
         [Fact]
-        public void Nodes_ImplementIDebugLabeled()
+        public void Nodes_ImplementIPredicateLabeled()
         {
             Func<Token, object, bool> cond = (t, f) => true;
-            Assert.IsAssignableFrom<IDebugLabeled>(new JoinNode(null, null, "J", cond));
-            Assert.IsAssignableFrom<IDebugLabeled>(new NotNode("N", cond));
-            Assert.IsAssignableFrom<IDebugLabeled>(new ExistsNode("E", cond));
-            Assert.IsAssignableFrom<IDebugLabeled>(new IndexedExistsNode("I", t => 1, f => 1));
+            Assert.IsAssignableFrom<IPredicateLabeled>(new JoinNode(null, null, "J", cond));
+            Assert.IsAssignableFrom<IPredicateLabeled>(new NotNode("N", cond));
+            Assert.IsAssignableFrom<IPredicateLabeled>(new ExistsNode("E", cond));
+            Assert.IsAssignableFrom<IPredicateLabeled>(new IndexedExistsNode("I", t => 1, f => 1));
         }
 
         [Fact]
-        public void AddDebugLabel_IgnoresNullBlankAndDuplicates_PreservesOrder()
+        public void AddPredicateLabel_IgnoresNullBlankAndDuplicates_PreservesOrder()
         {
-            IDebugLabeled node = new ExistsNode("E", (t, f) => true);
+            IPredicateLabeled node = new ExistsNode("E", (t, f) => true);
 
-            node.AddDebugLabel(null);
-            node.AddDebugLabel("");
-            node.AddDebugLabel("   ");
-            node.AddDebugLabel("first");
-            node.AddDebugLabel("second");
-            node.AddDebugLabel("first");
+            node.AddPredicateLabel(null);
+            node.AddPredicateLabel("");
+            node.AddPredicateLabel("   ");
+            node.AddPredicateLabel("first");
+            node.AddPredicateLabel("second");
+            node.AddPredicateLabel("first");
 
-            Assert.Equal(new[] { "first", "second" }, node.DebugLabels);
+            Assert.Equal(new[] { "first", "second" }, node.PredicateLabels);
         }
 
         [Fact]
-        public void AddDebugLabel_IsThreadSafe()
+        public void AddPredicateLabel_IsThreadSafe()
         {
-            IDebugLabeled node = new JoinNode(null, null, "J", (t, f) => true);
+            IPredicateLabeled node = new JoinNode(null, null, "J", (t, f) => true);
 
-            Parallel.For(0, 200, i => node.AddDebugLabel($"label{i % 20}"));
+            Parallel.For(0, 200, i => node.AddPredicateLabel($"label{i % 20}"));
 
-            Assert.Equal(20, node.DebugLabels.Count);
+            Assert.Equal(20, node.PredicateLabels.Count);
         }
 
         [Fact]
-        public void DebugLabels_ReturnsSnapshot()
+        public void PredicateLabels_ReturnsSnapshot()
         {
-            IDebugLabeled node = new JoinNode(null, null, "J", (t, f) => true);
-            node.AddDebugLabel("a");
-            var snapshot = node.DebugLabels;
+            IPredicateLabeled node = new JoinNode(null, null, "J", (t, f) => true);
+            node.AddPredicateLabel("a");
+            var snapshot = node.PredicateLabels;
 
-            node.AddDebugLabel("b");
+            node.AddPredicateLabel("b");
 
             Assert.Single(snapshot);
-            Assert.Equal(2, node.DebugLabels.Count);
+            Assert.Equal(2, node.PredicateLabels.Count);
         }
 
         // ---- Builder -> graph model ----
@@ -107,9 +107,9 @@ namespace ArachnoRete.Tests
 
             var model = _engine.BuildNetworkGraph();
 
-            var join = Assert.Single(model.Nodes, n => n.DebugLabels.Count > 0);
+            var join = Assert.Single(model.Nodes, n => n.PredicateLabels.Count > 0);
             Assert.Equal("JoinNode", join.NodeKind);
-            Assert.Equal(new[] { "sensor triggered" }, join.DebugLabels);
+            Assert.Equal(new[] { "sensor triggered" }, join.PredicateLabels);
         }
 
         [Fact]
@@ -122,9 +122,9 @@ namespace ArachnoRete.Tests
 
             var model = _engine.BuildNetworkGraph();
 
-            var node = Assert.Single(model.Nodes, n => n.DebugLabels.Count > 0);
+            var node = Assert.Single(model.Nodes, n => n.PredicateLabels.Count > 0);
             Assert.Equal("NotNode", node.NodeKind);
-            Assert.Equal("no triggered sensor", Assert.Single(node.DebugLabels));
+            Assert.Equal("no triggered sensor", Assert.Single(node.PredicateLabels));
         }
 
         [Fact]
@@ -137,9 +137,9 @@ namespace ArachnoRete.Tests
 
             var model = _engine.BuildNetworkGraph();
 
-            var node = Assert.Single(model.Nodes, n => n.DebugLabels.Count > 0);
+            var node = Assert.Single(model.Nodes, n => n.PredicateLabels.Count > 0);
             Assert.Contains(node.NodeKind, new[] { "ExistsNode", "IndexedExistsNode" });
-            Assert.Equal("some sensor triggered", Assert.Single(node.DebugLabels));
+            Assert.Equal("some sensor triggered", Assert.Single(node.PredicateLabels));
         }
 
         [Fact]
@@ -152,8 +152,8 @@ namespace ArachnoRete.Tests
 
             var model = _engine.BuildNetworkGraph();
 
-            var node = Assert.Single(model.Nodes, n => n.DebugLabels.Count > 0);
-            Assert.Equal("either sensor", Assert.Single(node.DebugLabels));
+            var node = Assert.Single(model.Nodes, n => n.PredicateLabels.Count > 0);
+            Assert.Equal("either sensor", Assert.Single(node.PredicateLabels));
         }
 
         [Fact]
@@ -166,9 +166,9 @@ namespace ArachnoRete.Tests
 
             var model = _engine.BuildNetworkGraph();
 
-            var join = Assert.Single(model.Nodes, n => n.DebugLabels.Count > 0);
+            var join = Assert.Single(model.Nodes, n => n.PredicateLabels.Count > 0);
             Assert.Equal("JoinNode", join.NodeKind);
-            Assert.Equal("(t, s) => s.IsTriggered", Assert.Single(join.DebugLabels));
+            Assert.Equal("(t, s) => s.IsTriggered", Assert.Single(join.PredicateLabels));
         }
 
         [Fact]
@@ -180,7 +180,7 @@ namespace ArachnoRete.Tests
 
             var model = _engine.BuildNetworkGraph();
 
-            Assert.All(model.Nodes, n => Assert.Empty(n.DebugLabels));
+            Assert.All(model.Nodes, n => Assert.Empty(n.PredicateLabels));
         }
 
         [Fact]
@@ -194,19 +194,19 @@ namespace ArachnoRete.Tests
 
             var model = _engine.BuildNetworkGraph();
 
-            var labeled = model.Nodes.Where(n => n.NodeKind == "JoinNode" && n.DebugLabels.Count > 0).ToList();
+            var labeled = model.Nodes.Where(n => n.NodeKind == "JoinNode" && n.PredicateLabels.Count > 0).ToList();
             var shared = Assert.Single(labeled);
-            Assert.Equal(new[] { "label one", "label two" }, shared.DebugLabels);
+            Assert.Equal(new[] { "label one", "label two" }, shared.PredicateLabels);
             Assert.True(shared.IsShared);
         }
 
         [Fact]
-        public void ReteGraphNode_DebugLabels_DefaultsToEmpty()
+        public void ReteGraphNode_PredicateLabels_DefaultsToEmpty()
         {
             var node = new ReteGraphNode("n0", "Root", "RootNode", Array.Empty<string>());
 
-            Assert.NotNull(node.DebugLabels);
-            Assert.Empty(node.DebugLabels);
+            Assert.NotNull(node.PredicateLabels);
+            Assert.Empty(node.PredicateLabels);
         }
 
         // ---- Exporters ----
@@ -236,12 +236,12 @@ namespace ArachnoRete.Tests
         }
 
         [Fact]
-        public void JsonExporter_IncludesDebugLabels()
+        public void JsonExporter_IncludesPredicateLabels()
         {
             string json = new JsonGraphExporter().Export(ModelWithLabels("a > b", "c < d"));
 
             using var doc = JsonDocument.Parse(json);
-            var labels = doc.RootElement.GetProperty("nodes")[0].GetProperty("debugLabels");
+            var labels = doc.RootElement.GetProperty("nodes")[0].GetProperty("predicateLabels");
             Assert.Equal(new[] { "a > b", "c < d" }, labels.EnumerateArray().Select(e => e.GetString()).ToArray());
         }
 

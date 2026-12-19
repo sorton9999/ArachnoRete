@@ -189,9 +189,9 @@ namespace ArachnoRete.Core.Visualization
             {
                 tooltip += $"\nFired: {node.FireCount.Value}x";
             }
-            if (node.DebugLabels.Count > 0)
+            if (node.PredicateLabels.Count > 0)
             {
-                tooltip += "\nPredicates: " + string.Join("; ", node.DebugLabels);
+                tooltip += "\nPredicates: " + string.Join("; ", node.PredicateLabels);
             }
             return tooltip;
         }

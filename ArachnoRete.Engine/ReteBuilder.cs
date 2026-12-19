@@ -286,16 +286,16 @@ namespace ArachnoRete.Engine
         }
 
         /// <summary>
-        /// Records the debug label on a node so that visualizers can display the predicate description.
+        /// Records the predicate label on a node so that visualizers can display the predicate description.
         /// Nodes shared through the beta node registry accumulate the labels of every rule using them.
         /// </summary>
         /// <param name="node">The node to label.</param>
         /// <param name="debugLabel">The label, or null to do nothing.</param>
         private static void Label(IReteNode? node, string? debugLabel)
         {
-            if (debugLabel != null && node is IDebugLabeled labeled)
+            if (debugLabel != null && node is IPredicateLabeled labeled)
             {
-                labeled.AddDebugLabel(debugLabel);
+                labeled.AddPredicateLabel(debugLabel);
             }
         }
 
