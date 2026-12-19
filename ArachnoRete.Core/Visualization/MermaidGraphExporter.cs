@@ -80,6 +80,10 @@ namespace ArachnoRete.Core.Visualization
             {
                 label += $" (cache: {node.CacheHits.Value}H/{node.CacheMisses.Value}M)";
             }
+            if (node.PredicateLabels.Count > 0)
+            {
+                label += $" [predicates: {string.Join("; ", node.PredicateLabels)}]";
+            }
             if (node.NodeKind == "TerminalNode")
             {
                 return node.FireCount.HasValue ? $"{label} (fired: {node.FireCount.Value}x)" : label;

@@ -26,8 +26,29 @@ namespace ArachnoRete.Core
     /// nodes. The JoinNode manages both left and right activations and supports retraction and refresh operations to
     /// maintain consistency as facts change. Thread safety is not guaranteed; external synchronization may be required
     /// if used concurrently.</remarks>
-    public class JoinNode : IReteNode
+    public class JoinNode : IReteNode, IPredicateLabeled
     {
+        /// <summary>
+        /// Holds the predicate labels describing the join condition this node evaluates. A node shared by several
+        /// rules (Beta-Node Sharing) accumulates one label per rule. The store is thread-safe and ignores blank or
+        /// duplicate labels.
+        /// </summary>
+        private readonly PredicateLabelStore _predicateLabels = new();
+
+        /// <summary>
+        /// Gets a point-in-time copy of the predicate labels recorded on this node, in the order they were added.
+        /// Visualizers read this to show which predicates the node evaluates. The list is empty when no label was
+        /// supplied.
+        /// </summary>
+        public IReadOnlyList<string> PredicateLabels => _predicateLabels.Snapshot();
+
+        /// <summary>
+        /// Records a label describing a predicate evaluated by this node. Null, blank and duplicate labels are
+        /// ignored, so it is safe to call again when another rule reuses this node.
+        /// </summary>
+        /// <param name="label">The label to record, such as a description or the predicate's source text.</param>
+        public void AddPredicateLabel(string? label) => _predicateLabels.Add(label);
+
         /// <summary>
         /// The name assigned to the new fact being joined.
         /// </summary>

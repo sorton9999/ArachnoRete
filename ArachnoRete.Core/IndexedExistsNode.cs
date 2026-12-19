@@ -26,8 +26,29 @@ namespace ArachnoRete.Core
     /// node (tokens) is indexed by a key extracted from the tokens, while the right side (facts) is 
     /// indexed by a key extracted from the facts.
     /// </summary>
-    public class IndexedExistsNode : IReteNode
+    public class IndexedExistsNode : IReteNode, IPredicateLabeled
     {
+        /// <summary>
+        /// Holds the predicate labels describing the indexed 'EXISTS' condition this node evaluates. A node shared by
+        /// several rules (Beta-Node Sharing) accumulates one label per rule. The store is thread-safe and ignores
+        /// blank or duplicate labels.
+        /// </summary>
+        private readonly PredicateLabelStore _predicateLabels = new();
+
+        /// <summary>
+        /// Gets a point-in-time copy of the predicate labels recorded on this node, in the order they were added.
+        /// Visualizers read this to show which predicates the node evaluates. The list is empty when no label was
+        /// supplied.
+        /// </summary>
+        public IReadOnlyList<string> PredicateLabels => _predicateLabels.Snapshot();
+
+        /// <summary>
+        /// Records a label describing a predicate evaluated by this node. Null, blank and duplicate labels are
+        /// ignored, so it is safe to call again when another rule reuses this node.
+        /// </summary>
+        /// <param name="label">The label to record, such as a description or the predicate's source text.</param>
+        public void AddPredicateLabel(string? label) => _predicateLabels.Add(label);
+
         /// <summary>
         /// Stores tokens from the left side of the node, indexed by a key extracted from each token.  
         /// This allows for O(1) lookups when a fact is asserted on the right side, enabling efficient 

@@ -61,6 +61,12 @@ namespace ArachnoRete.Core.Visualization
         /// Gets whether this node is shared by more than one rule.
         /// </summary>
         public bool IsShared => RuleNames.Count > 1;
+
+        /// <summary>
+        /// Gets the predicate labels recorded on the underlying node (e.g. the <c>debugLabel</c> passed to the rule
+        /// builder), or an empty list if there are none. A shared node lists the labels of every rule using it.
+        /// </summary>
+        public IReadOnlyList<string> PredicateLabels { get; init; } = System.Array.Empty<string>();
     }
 
     /// <summary>

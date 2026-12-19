@@ -35,8 +35,29 @@ namespace ArachnoRete.Core
     /// the NotNode will assert tokens when the count is zero. Both nodes must carefully manage their 
     /// internal state to ensure correct propagation of tokens based on changes in the right memory.</Remark>
     /// </summary>
-    public class NotNode : IReteNode
+    public class NotNode : IReteNode, IPredicateLabeled
     {
+        /// <summary>
+        /// Holds the predicate labels describing the 'NOT' condition this node evaluates. A node shared by several
+        /// rules (Beta-Node Sharing) accumulates one label per rule. The store is thread-safe and ignores blank or
+        /// duplicate labels.
+        /// </summary>
+        private readonly PredicateLabelStore _predicateLabels = new();
+
+        /// <summary>
+        /// Gets a point-in-time copy of the predicate labels recorded on this node, in the order they were added.
+        /// Visualizers read this to show which predicates the node evaluates. The list is empty when no label was
+        /// supplied.
+        /// </summary>
+        public IReadOnlyList<string> PredicateLabels => _predicateLabels.Snapshot();
+
+        /// <summary>
+        /// Records a label describing a predicate evaluated by this node. Null, blank and duplicate labels are
+        /// ignored, so it is safe to call again when another rule reuses this node.
+        /// </summary>
+        /// <param name="label">The label to record, such as a description or the predicate's source text.</param>
+        public void AddPredicateLabel(string? label) => _predicateLabels.Add(label);
+
         /// <summary>
         /// Store each left token and how many right facts currently block it. A token is blocked if 
         /// there is at least one right fact that satisfies the join constraint with it.
