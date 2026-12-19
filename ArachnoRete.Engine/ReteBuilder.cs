@@ -286,6 +286,20 @@ namespace ArachnoRete.Engine
         }
 
         /// <summary>
+        /// Records the debug label on a node so that visualizers can display the predicate description.
+        /// Nodes shared through the beta node registry accumulate the labels of every rule using them.
+        /// </summary>
+        /// <param name="node">The node to label.</param>
+        /// <param name="debugLabel">The label, or null to do nothing.</param>
+        private static void Label(IReteNode? node, string? debugLabel)
+        {
+            if (debugLabel != null && node is IDebugLabeled labeled)
+            {
+                labeled.AddDebugLabel(debugLabel);
+            }
+        }
+
+        /// <summary>
         /// This method is an internal helper that allows access to the last node in the current rule's chain of conditions.
         /// </summary>
         /// <returns>The last node in the current rule's chain of conditions, or null if no nodes have been added yet.</returns>
@@ -495,6 +509,7 @@ namespace ArachnoRete.Engine
                 join.AddSuccessor(betaMemory);
             }
 
+            Label(join, debugLabel);
             _lastNode = betaMemory;
 
             return this;
@@ -563,7 +578,8 @@ namespace ArachnoRete.Engine
                 betaMemory = new BetaMemory();
                 joinNode.AddSuccessor(betaMemory);
             }
-            // Update the builder state: the rest of the rule now follows the orNode
+            Label(joinNode, debugLabel);
+            // Update the builder state
             _lastNode = betaMemory;
 
             return this;
@@ -619,6 +635,7 @@ namespace ArachnoRete.Engine
                 betaMemory = new BetaMemory();
                 join.AddSuccessor(betaMemory);
             }
+            Label(join, debugLabel);
             _lastNode = betaMemory;
             return this;
         }
@@ -679,6 +696,7 @@ namespace ArachnoRete.Engine
                 betaMemory = new BetaMemory();
                 notNode.AddSuccessor(betaMemory);
             }
+            Label(notNode, debugLabel);
             _lastNode = betaMemory;
             return this;
         }
@@ -742,6 +760,7 @@ namespace ArachnoRete.Engine
             {
                 indexedExistsNode.AddSuccessor(betaMemory);
             }
+            Label(existsNode != null ? existsNode : indexedExistsNode, debugLabel);
             _lastNode = betaMemory;
             return this;
         }

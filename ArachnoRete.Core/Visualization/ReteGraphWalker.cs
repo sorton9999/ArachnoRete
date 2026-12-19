@@ -119,7 +119,10 @@ namespace ArachnoRete.Core.Visualization
                     GetLiveItemCount(node),
                     fireCount,
                     cacheHits,
-                    cacheMisses));
+                    cacheMisses)
+                {
+                    DebugLabels = node is IDebugLabeled labeled ? labeled.DebugLabels : System.Array.Empty<string>()
+                });
             }
 
             return model;

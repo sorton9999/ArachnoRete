@@ -32,8 +32,16 @@ namespace ArachnoRete.Core
     /// NotNode will assert tokens when the count is zero. Both nodes must carefully manage their internal
     /// state to ensure correct propagation of tokens based on changes in the right memory.</Remark>
     /// </summary>
-    public class ExistsNode : IReteNode
+    public class ExistsNode : IReteNode, IDebugLabeled
     {
+        private readonly DebugLabelStore _debugLabels = new();
+
+        /// <inheritdoc />
+        public IReadOnlyList<string> DebugLabels => _debugLabels.Snapshot();
+
+        /// <inheritdoc />
+        public void AddDebugLabel(string? label) => _debugLabels.Add(label);
+
         /// <summary>
         /// Stores the count of how many right facts currently block each left token. The key is a Token
         /// representing a partial match from the left side, and the value is an integer count of how 

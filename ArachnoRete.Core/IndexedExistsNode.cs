@@ -26,8 +26,16 @@ namespace ArachnoRete.Core
     /// node (tokens) is indexed by a key extracted from the tokens, while the right side (facts) is 
     /// indexed by a key extracted from the facts.
     /// </summary>
-    public class IndexedExistsNode : IReteNode
+    public class IndexedExistsNode : IReteNode, IDebugLabeled
     {
+        private readonly DebugLabelStore _debugLabels = new();
+
+        /// <inheritdoc />
+        public IReadOnlyList<string> DebugLabels => _debugLabels.Snapshot();
+
+        /// <inheritdoc />
+        public void AddDebugLabel(string? label) => _debugLabels.Add(label);
+
         /// <summary>
         /// Stores tokens from the left side of the node, indexed by a key extracted from each token.  
         /// This allows for O(1) lookups when a fact is asserted on the right side, enabling efficient 

@@ -26,8 +26,16 @@ namespace ArachnoRete.Core
     /// nodes. The JoinNode manages both left and right activations and supports retraction and refresh operations to
     /// maintain consistency as facts change. Thread safety is not guaranteed; external synchronization may be required
     /// if used concurrently.</remarks>
-    public class JoinNode : IReteNode
+    public class JoinNode : IReteNode, IDebugLabeled
     {
+        private readonly DebugLabelStore _debugLabels = new();
+
+        /// <inheritdoc />
+        public IReadOnlyList<string> DebugLabels => _debugLabels.Snapshot();
+
+        /// <inheritdoc />
+        public void AddDebugLabel(string? label) => _debugLabels.Add(label);
+
         /// <summary>
         /// The name assigned to the new fact being joined.
         /// </summary>
