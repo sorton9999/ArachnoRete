@@ -34,10 +34,11 @@ var NAVTREE =
           [ "2. Define Reactive Facts", "md__r_e_a_d_m_e.html#autotoc_md8", null ],
           [ "3. Build Rules with Truth Maintenance (<span class=\"tt\">InsertLogical</span>)", "md__r_e_a_d_m_e.html#autotoc_md9", null ]
         ] ],
-        [ "Network Visualization &amp; Telemetry", "md__r_e_a_d_m_e.html#autotoc_md11", [
-          [ "ArachnoRete.LiveViz (Companion App)", "md__r_e_a_d_m_e.html#autotoc_md12", null ]
+        [ "Network Visualization &amp; Telemetry", "md__r_e_a_d_m_e.html#autotoc_md11", null ],
+        [ "Documentation", "md__r_e_a_d_m_e.html#autotoc_md12", [
+          [ "ArachnoRete.LiveViz (Companion App)", "md__r_e_a_d_m_e.html#autotoc_md13", null ]
         ] ],
-        [ "License", "md__r_e_a_d_m_e.html#autotoc_md14", null ]
+        [ "License", "md__r_e_a_d_m_e.html#autotoc_md15", null ]
       ] ]
     ] ],
     [ "Packages", "namespaces.html", [
@@ -71,12 +72,12 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_activation_8cs.html",
-"class_arachno_rete_1_1_core_1_1_alpha_condition_node-1-g.html#a52b9ad6d3ff07b9c7219d9aaac19fec3",
-"class_arachno_rete_1_1_core_1_1_group_by_node-2-g.html#ac152cf53179deed85c3d3c9ba2930d77",
-"class_arachno_rete_1_1_core_1_1_token.html#aae86497f67dabd6959bdd0b4eca99610",
-"class_arachno_rete_1_1_engine_1_1_rete_engine.html#a684af234419744b86c9ad994aca06a53",
-"functions_w.html",
-"pages.html"
+"class_arachno_rete_1_1_core_1_1_alpha_condition_node-1-g.html#a50770902f6eb2b503e902859b50eb2d7",
+"class_arachno_rete_1_1_core_1_1_group_by_node-2-g.html#a5bf96f6a4dc6925555abba9234164b9a",
+"class_arachno_rete_1_1_core_1_1_token.html#a098ef59c6836d92551d109be022e8b4b",
+"class_arachno_rete_1_1_engine_1_1_rete_engine.html#a446c7d823975c32850fc29e965ad85a3",
+"functions_func_w.html",
+"namespace_arachno_rete_1_1_engine.html#a48512fa26ef47bd51e633023f903d70aa8428552d86c0d262a542a528af490afa"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

@@ -22,6 +22,7 @@ var namespace_arachno_rete_1_1_core =
     [ "IAgendaGroupReadinessStrategy", "interface_arachno_rete_1_1_core_1_1_i_agenda_group_readiness_strategy.html", "interface_arachno_rete_1_1_core_1_1_i_agenda_group_readiness_strategy" ],
     [ "ILatentMemory", "interface_arachno_rete_1_1_core_1_1_i_latent_memory.html", "interface_arachno_rete_1_1_core_1_1_i_latent_memory" ],
     [ "IndexedExistsNode", "class_arachno_rete_1_1_core_1_1_indexed_exists_node.html", "class_arachno_rete_1_1_core_1_1_indexed_exists_node" ],
+    [ "IPredicateLabeled", "interface_arachno_rete_1_1_core_1_1_i_predicate_labeled.html", "interface_arachno_rete_1_1_core_1_1_i_predicate_labeled" ],
     [ "IReteNode", "interface_arachno_rete_1_1_core_1_1_i_rete_node.html", "interface_arachno_rete_1_1_core_1_1_i_rete_node" ],
     [ "JoinNode", "class_arachno_rete_1_1_core_1_1_join_node.html", "class_arachno_rete_1_1_core_1_1_join_node" ],
     [ "NotNode", "class_arachno_rete_1_1_core_1_1_not_node.html", "class_arachno_rete_1_1_core_1_1_not_node" ],

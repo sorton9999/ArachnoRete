@@ -1,6 +1,7 @@
 var class_arachno_rete_1_1_core_1_1_exists_node =
 [
     [ "ExistsNode", "class_arachno_rete_1_1_core_1_1_exists_node.html#a87d03c681da136d525b38fd5983020eb", null ],
+    [ "AddPredicateLabel", "class_arachno_rete_1_1_core_1_1_exists_node.html#a01d90929f4e113e0b8fe688ebbd99600", null ],
     [ "AddSuccessor", "class_arachno_rete_1_1_core_1_1_exists_node.html#aa98d8a9bf3157568e9be11ff3abd6d5e", null ],
     [ "Assert", "class_arachno_rete_1_1_core_1_1_exists_node.html#ac04a2ce4d981616367300bc7b0491737", null ],
     [ "AssertLeft", "class_arachno_rete_1_1_core_1_1_exists_node.html#a03b0b3c0e46b91b22cd2ce17e8794480", null ],
@@ -14,5 +15,6 @@ var class_arachno_rete_1_1_core_1_1_exists_node =
     [ "RetractLeft", "class_arachno_rete_1_1_core_1_1_exists_node.html#a0657a3680f20fb91bb412bc5f5f40bcd", null ],
     [ "RetractRight", "class_arachno_rete_1_1_core_1_1_exists_node.html#a125bd52310574b102cf7eaadab6fd53a", null ],
     [ "Parent", "class_arachno_rete_1_1_core_1_1_exists_node.html#a0c72f072ff1c64cc4c61e774f7dad9d0", null ],
+    [ "PredicateLabels", "class_arachno_rete_1_1_core_1_1_exists_node.html#a0fa003869bff94fc5576fb038dbcc791", null ],
     [ "Successors", "class_arachno_rete_1_1_core_1_1_exists_node.html#a4e0f49c71602679040a9170b2445ac17", null ]
 ];

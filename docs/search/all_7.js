@@ -11,5 +11,6 @@ var searchData=
   ['disposedat_8',['DisposedAt',['../class_arachno_rete_1_1_engine_1_1_rollback_side_effect_audit_entry.html#a8ccc4094124ad32dbc9cd53cd6b9073d',1,'ArachnoRete::Engine::RollbackSideEffectAuditEntry']]],
   ['disposition_9',['Disposition',['../class_arachno_rete_1_1_engine_1_1_rollback_side_effect_audit_entry.html#ae94cec0bea064d0692234a1e31774935',1,'ArachnoRete::Engine::RollbackSideEffectAuditEntry']]],
   ['dispositiondetail_10',['DispositionDetail',['../class_arachno_rete_1_1_engine_1_1_rollback_side_effect_audit_entry.html#a1c94c89ad5cea9c7c5c3b8b35df7d045',1,'ArachnoRete::Engine::RollbackSideEffectAuditEntry']]],
-  ['duration_11',['Duration',['../class_arachno_rete_1_1_engine_1_1_rule_fired_event_args.html#ac7f65301cfe5530304f103fed2f03b09',1,'ArachnoRete::Engine::RuleFiredEventArgs']]]
+  ['documentation_11',['Documentation',['../md__r_e_a_d_m_e.html#autotoc_md12',1,'']]],
+  ['duration_12',['Duration',['../class_arachno_rete_1_1_engine_1_1_rule_fired_event_args.html#ac7f65301cfe5530304f103fed2f03b09',1,'ArachnoRete::Engine::RuleFiredEventArgs']]]
 ];
