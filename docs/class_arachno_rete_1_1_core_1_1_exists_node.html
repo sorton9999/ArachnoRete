@@ -27,7 +27,7 @@
  <tr id="projectrow">
   <td id="projectlogo"><img alt="Logo" src="ArachnoReteLogo.png"/></td>
   <td id="projectalign">
-   <div id="projectname">ArachnoRete<span id="projectnumber">&#160;1.0.1</span>
+   <div id="projectname">ArachnoRete<span id="projectnumber">&#160;1.0.2</span>
    </div>
    <div id="projectbrief">A Rete-based rules engine and builder</div>
   </td>
@@ -102,12 +102,15 @@ Inheritance diagram for ArachnoRete.Core.ExistsNode:</div>
  <div class="center">
   <img src="class_arachno_rete_1_1_core_1_1_exists_node.png" usemap="#ArachnoRete_2ECore_2EExistsNode_map" alt=""/>
   <map id="ArachnoRete_2ECore_2EExistsNode_map" name="ArachnoRete_2ECore_2EExistsNode_map">
-<area href="interface_arachno_rete_1_1_core_1_1_i_rete_node.html" title="An interface representing a node in a Rete network, which is responsible for processing facts and pro..." alt="ArachnoRete.Core.IReteNode" shape="rect" coords="0,0,184,24"/>
+<area href="interface_arachno_rete_1_1_core_1_1_i_rete_node.html" title="An interface representing a node in a Rete network, which is responsible for processing facts and pro..." alt="ArachnoRete.Core.IReteNode" shape="rect" coords="0,0,224,24"/>
+<area href="interface_arachno_rete_1_1_core_1_1_i_predicate_labeled.html" title="Implemented by nodes that can carry human-readable labels describing the predicates they evaluate...." alt="ArachnoRete.Core.IPredicateLabeled" shape="rect" coords="234,0,458,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a01d90929f4e113e0b8fe688ebbd99600" id="r_a01d90929f4e113e0b8fe688ebbd99600"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a01d90929f4e113e0b8fe688ebbd99600">AddPredicateLabel</a> (string? label)</td></tr>
+<tr class="memdesc:a01d90929f4e113e0b8fe688ebbd99600"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records a label describing a predicate evaluated by this node. Null, blank and duplicate labels are ignored, so it is safe to call again when another rule reuses this node.  <br /></td></tr>
 <tr class="memitem:a87d03c681da136d525b38fd5983020eb" id="r_a87d03c681da136d525b38fd5983020eb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a87d03c681da136d525b38fd5983020eb">ExistsNode</a> (string name, Func&lt; <a class="el" href="class_arachno_rete_1_1_core_1_1_token.html">Token</a>, object, bool &gt; constraint)</td></tr>
 <tr class="memdesc:a87d03c681da136d525b38fd5983020eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The constructor for the <a class="el" href="class_arachno_rete_1_1_core_1_1_exists_node.html" title="The ExistsNode class represents a node in a Rete network that implements the &quot;exists&quot; condition....">ExistsNode</a> takes a name for debugging purposes and a join constraint function that determines whether a given left token and right fact should be considered a match. The join constraint is a critical component of the node, as it defines the logic for how tokens and facts are evaluated against each other to determine whether a token should be blocked or allowed to propagate. The nodeName parameter is used for identification and debugging, allowing developers to easily trace the flow of tokens through the network and understand which nodes are responsible for certain matches or failures. The joinConstraint function should return true if the token and fact satisfy the conditions for a match, and false otherwise. This allows for flexible and powerful rule definitions based on the specific requirements of the application using the Rete engine.  <br /></td></tr>
 <tr class="memitem:aa98d8a9bf3157568e9be11ff3abd6d5e" id="r_aa98d8a9bf3157568e9be11ff3abd6d5e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa98d8a9bf3157568e9be11ff3abd6d5e">AddSuccessor</a> (<a class="el" href="interface_arachno_rete_1_1_core_1_1_i_rete_node.html">IReteNode</a> node)</td></tr>
@@ -137,6 +140,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-properties" class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
+<tr class="memitem:a0fa003869bff94fc5576fb038dbcc791" id="r_a0fa003869bff94fc5576fb038dbcc791"><td class="memItemLeft">IReadOnlyList&lt; string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0fa003869bff94fc5576fb038dbcc791">PredicateLabels</a><code> [get]</code></td></tr>
+<tr class="memdesc:a0fa003869bff94fc5576fb038dbcc791"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets a point-in-time copy of the predicate labels recorded on this node, in the order they were added. Visualizers read this to show which predicates the node evaluates. The list is empty when no label was supplied.  <br /></td></tr>
 <tr class="memitem:a4e0f49c71602679040a9170b2445ac17" id="r_a4e0f49c71602679040a9170b2445ac17"><td class="memItemLeft">IEnumerable&lt; <a class="el" href="interface_arachno_rete_1_1_core_1_1_i_rete_node.html">IReteNode</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4e0f49c71602679040a9170b2445ac17">Successors</a><code> [get]</code></td></tr>
 <tr class="memdesc:a4e0f49c71602679040a9170b2445ac17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns an enumerable of successor nodes. In this implementation, there is typically one successor node that receives facts that satisfy the condition defined by the predicate.  <br /></td></tr>
 <tr class="memitem:a0c72f072ff1c64cc4c61e774f7dad9d0" id="r_a0c72f072ff1c64cc4c61e774f7dad9d0"><td class="memItemLeft"><a class="el" href="interface_arachno_rete_1_1_core_1_1_i_rete_node.html">IReteNode</a>?&#160;</td><td class="memItemRight"><a class="el" href="#a0c72f072ff1c64cc4c61e774f7dad9d0">Parent</a><code> [get, set]</code></td></tr>
@@ -176,6 +181,33 @@ Properties</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a01d90929f4e113e0b8fe688ebbd99600" name="a01d90929f4e113e0b8fe688ebbd99600"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01d90929f4e113e0b8fe688ebbd99600">&#9670;&#160;</a></span>AddPredicateLabel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ArachnoRete.Core.ExistsNode.AddPredicateLabel </td>
+          <td>(</td>
+          <td class="paramtype">string?</td>          <td class="paramname"><span class="paramname"><em>label</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Records a label describing a predicate evaluated by this node. Null, blank and duplicate labels are ignored, so it is safe to call again when another rule reuses this node. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">label</td><td>The label to record, such as a description or the predicate's source text.</td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implements <a class="el" href="interface_arachno_rete_1_1_core_1_1_i_predicate_labeled.html#a99157d57f9e6a79f4f2274a87e7e08a1">ArachnoRete.Core.IPredicateLabeled</a>.</p>
+
+</div>
+</div>
 <a id="aa98d8a9bf3157568e9be11ff3abd6d5e" name="aa98d8a9bf3157568e9be11ff3abd6d5e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa98d8a9bf3157568e9be11ff3abd6d5e">&#9670;&#160;</a></span>AddSuccessor()</h2>
 
@@ -531,6 +563,32 @@ Properties</h2></td></tr>
 <p>The parent node in the Rete network. This property allows for navigation back up the network from this node. </p>
 
 <p>Implements <a class="el" href="interface_arachno_rete_1_1_core_1_1_i_rete_node.html#a94519bdc138ff821e72f4345999074db">ArachnoRete.Core.IReteNode</a>.</p>
+
+</div>
+</div>
+<a id="a0fa003869bff94fc5576fb038dbcc791" name="a0fa003869bff94fc5576fb038dbcc791"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fa003869bff94fc5576fb038dbcc791">&#9670;&#160;</a></span>PredicateLabels</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IReadOnlyList&lt;string&gt; ArachnoRete.Core.ExistsNode.PredicateLabels</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets a point-in-time copy of the predicate labels recorded on this node, in the order they were added. Visualizers read this to show which predicates the node evaluates. The list is empty when no label was supplied. </p>
+
+<p>Implements <a class="el" href="interface_arachno_rete_1_1_core_1_1_i_predicate_labeled.html#a0b0ef841a10473776ff6f77b2070a01b">ArachnoRete.Core.IPredicateLabeled</a>.</p>
 
 </div>
 </div>

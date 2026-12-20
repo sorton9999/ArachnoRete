@@ -59,6 +59,12 @@ var hierarchy =
       [ "ArachnoRete.Core.Fact", "class_arachno_rete_1_1_core_1_1_fact.html", null ],
       [ "ArachnoRete.Core.Fact< T >", "class_arachno_rete_1_1_core_1_1_fact-1-g.html", null ]
     ] ],
+    [ "ArachnoRete.Core.IPredicateLabeled", "interface_arachno_rete_1_1_core_1_1_i_predicate_labeled.html", [
+      [ "ArachnoRete.Core.ExistsNode", "class_arachno_rete_1_1_core_1_1_exists_node.html", null ],
+      [ "ArachnoRete.Core.IndexedExistsNode", "class_arachno_rete_1_1_core_1_1_indexed_exists_node.html", null ],
+      [ "ArachnoRete.Core.JoinNode", "class_arachno_rete_1_1_core_1_1_join_node.html", null ],
+      [ "ArachnoRete.Core.NotNode", "class_arachno_rete_1_1_core_1_1_not_node.html", null ]
+    ] ],
     [ "ArachnoRete.Core.IReteNode", "interface_arachno_rete_1_1_core_1_1_i_rete_node.html", [
       [ "ArachnoRete.Core.AggregationGroupNode", "class_arachno_rete_1_1_core_1_1_aggregation_group_node.html", null ],
       [ "ArachnoRete.Core.AllNode", "class_arachno_rete_1_1_core_1_1_all_node.html", null ],

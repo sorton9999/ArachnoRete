@@ -12,6 +12,7 @@ var searchData=
   ['igroupbymetrics_9',['IGroupByMetrics',['../interface_arachno_rete_1_1_core_1_1_i_group_by_metrics.html',1,'ArachnoRete::Core']]],
   ['ilatentmemory_10',['ILatentMemory',['../interface_arachno_rete_1_1_core_1_1_i_latent_memory.html',1,'ArachnoRete::Core']]],
   ['indexedexistsnode_11',['IndexedExistsNode',['../class_arachno_rete_1_1_core_1_1_indexed_exists_node.html',1,'ArachnoRete::Core']]],
-  ['iretenode_12',['IReteNode',['../interface_arachno_rete_1_1_core_1_1_i_rete_node.html',1,'ArachnoRete::Core']]],
-  ['irulesetup_13',['IRuleSetup',['../interface_arachno_rete_1_1_engine_1_1_i_rule_setup.html',1,'ArachnoRete::Engine']]]
+  ['ipredicatelabeled_12',['IPredicateLabeled',['../interface_arachno_rete_1_1_core_1_1_i_predicate_labeled.html',1,'ArachnoRete::Core']]],
+  ['iretenode_13',['IReteNode',['../interface_arachno_rete_1_1_core_1_1_i_rete_node.html',1,'ArachnoRete::Core']]],
+  ['irulesetup_14',['IRuleSetup',['../interface_arachno_rete_1_1_engine_1_1_i_rule_setup.html',1,'ArachnoRete::Engine']]]
 ];

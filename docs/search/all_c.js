@@ -21,7 +21,9 @@ var searchData=
   ['indexedexistsnode_2ecs_18',['IndexedExistsNode.cs',['../_indexed_exists_node_8cs.html',1,'']]],
   ['insertlogical_19',['InsertLogical',['../md__r_e_a_d_m_e.html#autotoc_md9',1,'3. Build Rules with Truth Maintenance (&lt;span class=&quot;tt&quot;&gt;InsertLogical&lt;/span&gt;)'],['../class_arachno_rete_1_1_core_1_1_rule_execution_context.html#a0d78be67587a28a3b212ec14b6afd40f',1,'ArachnoRete.Core.RuleExecutionContext.InsertLogical()']]],
   ['install_20via_20nuget_20',['1. Install via NuGet',['../md__r_e_a_d_m_e.html#autotoc_md7',1,'']]],
-  ['iretenode_21',['IReteNode',['../interface_arachno_rete_1_1_core_1_1_i_rete_node.html',1,'ArachnoRete.Core.IReteNode'],['../class_arachno_rete_1_1_core_1_1_beta_node_registry.html#a3d6489062a0b80c9ba51fa33246a267c',1,'ArachnoRete.Core.BetaNodeRegistry.IReteNode']]],
-  ['iretenode_2ecs_22',['IReteNode.cs',['../_i_rete_node_8cs.html',1,'']]],
-  ['irulesetup_23',['IRuleSetup',['../interface_arachno_rete_1_1_engine_1_1_i_rule_setup.html',1,'ArachnoRete::Engine']]]
+  ['ipredicatelabeled_21',['IPredicateLabeled',['../interface_arachno_rete_1_1_core_1_1_i_predicate_labeled.html',1,'ArachnoRete::Core']]],
+  ['ipredicatelabeled_2ecs_22',['IPredicateLabeled.cs',['../_i_predicate_labeled_8cs.html',1,'']]],
+  ['iretenode_23',['IReteNode',['../interface_arachno_rete_1_1_core_1_1_i_rete_node.html',1,'ArachnoRete.Core.IReteNode'],['../class_arachno_rete_1_1_core_1_1_beta_node_registry.html#a3d6489062a0b80c9ba51fa33246a267c',1,'ArachnoRete.Core.BetaNodeRegistry.IReteNode']]],
+  ['iretenode_2ecs_24',['IReteNode.cs',['../_i_rete_node_8cs.html',1,'']]],
+  ['irulesetup_25',['IRuleSetup',['../interface_arachno_rete_1_1_engine_1_1_i_rule_setup.html',1,'ArachnoRete::Engine']]]
 ];
